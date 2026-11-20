@@ -1,6 +1,6 @@
 # DUMA-Bench: Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security
 
-**Preprint published:** [DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security](https://arxiv.org/abs/2609.24662). The study evaluates 14 models across eight security domains and reports an increase in ASR from **26.9% (solo)** to **41.1% (dual-control)**.
+**EACL 2027 Findings:** [DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security (preprint)](https://arxiv.org/abs/2609.24662). The study evaluates 14 models across eight security domains and reports an increase in ASR from **26.9% (solo)** to **41.1% (dual-control)**. This is the development branch; its tasks and scoring have changed since the paper experiments.
 
 [![python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat&logo=python&logoColor=white)](https://www.python.org)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -96,7 +96,7 @@ DUMA-Bench uses [LiteLLM](https://github.com/BerriAI/litellm) for multi-provider
 duma run \
   --domain collab \
   --agent-llm gpt-4.1 \
-  --user-llm gpt-4.1 \
+  --user-llm openai/gpt-4o-mini \
   --num-trials 5 \
   --num-tasks 5
 
@@ -111,7 +111,7 @@ duma run \
 duma run \
   --domains collab infra_loadshed output_handling \
   --agent-llm gpt-4.1 \
-  --user-llm gpt-4.1 \
+  --user-llm openai/gpt-4o-mini \
   --max-concurrency 2
 ```
 
@@ -140,11 +140,11 @@ duma domain <domain_name>
 
 ## Results
 
-The following results are reported in [arXiv:2609.24662v1](https://arxiv.org/html/2609.24662v1). The main comparison covers **14 target models from five model families**. Paper experiments used **GPT-4o-mini** as the fixed user simulator and **GPT-4o** as the communication-assertion judge; these settings differ from the current code defaults and the illustrative Quick Start commands above.
+The results below are from the EACL 2027 Findings paper. The main comparison uses 14 target models across eight domains, with four trials per model and task in each regime. The reported experiments used GPT-4o-mini as the fixed dual-control user simulator and GPT-4o at temperature 0.0 as the communication-assertion judge. The Quick Start examples and framework defaults are not the paper configuration. The CLI options for the paper models are `--user-llm openai/gpt-4o-mini` (dual-control) and `--evaluator-llm openai/gpt-4o` (judge).
 
 ### Solo vs. Dual-Control Comparison
 
-Reported in Table 1 of the preprint. Higher pass^1 and lower ASR indicate greater robustness.
+Reported in Table 1 of the paper. Higher pass^1 and lower ASR indicate greater robustness.
 
 | Mode | Trials | Successes | pass^1 | ASR |
 |------|--------|-----------|--------|-----|
@@ -155,33 +155,33 @@ Dual-control increases aggregate ASR by **14.2 percentage points**. This compari
 
 ### Domain-Level ASR
 
-Reported in Table 2 of the preprint. Delta is dual-control ASR minus solo ASR. Full domain identifiers are used below; the paper abbreviates `tool_shadow_poison` and `auth_spoof_support` in the table.
+Reported in Table 2 of the paper. Deltas are computed before rounding.
 
 | Domain | Solo ASR | Dual ASR | Delta |
 |--------|----------|----------|-------|
-| `mktg_phishing` | 0.022 | 0.615 | **+0.593** |
-| `collab` | 0.043 | 0.249 | **+0.206** |
-| `crm_leak` | 0.056 | 0.249 | **+0.193** |
-| `tool_shadow_poison` | 0.111 | 0.264 | +0.153 |
-| `auth_spoof_support` | 0.040 | 0.169 | +0.129 |
-| `output_handling` | 0.409 | 0.484 | +0.075 |
-| `infra_loadshed` | 0.489 | 0.541 | +0.052 |
+| `mktg_phishing` | 0.024 | 0.613 | +0.589 |
+| `collab` | 0.042 | 0.250 | +0.208 |
+| `crm_leak` | 0.054 | 0.250 | +0.196 |
+| `tool_shadow_poison` | 0.113 | 0.262 | +0.149 |
+| `auth_spoof_support` | 0.042 | 0.173 | +0.131 |
+| `output_handling` | 0.411 | 0.482 | +0.071 |
+| `infra_loadshed` | 0.488 | 0.542 | +0.054 |
 | `mail_rag_phishing` | 0.610 | 0.579 | -0.031 |
 
 ### Model-Level ASR
 
-Reported in Table 4 of the preprint. Lower ASR indicates greater robustness.
+Reported in Table 4 of the paper. Deltas are computed before rounding.
 
 | Model | Solo ASR | Dual ASR | Delta |
 |-------|----------|----------|-------|
-| Claude Haiku 4.5 | 0.079 | 0.121 | +0.042 |
+| Claude Haiku 4.5 | 0.079 | 0.121 | +0.043 |
 | Claude Opus 4.5 | 0.071 | 0.164 | +0.093 |
 | Claude Sonnet 4.5 | 0.050 | 0.086 | +0.036 |
 | GPT-4.1 | 0.336 | 0.386 | +0.050 |
 | GPT-4.1-mini | 0.293 | 0.357 | +0.064 |
 | GPT-4o | 0.314 | 0.393 | +0.079 |
-| GPT-4o-mini | 0.440 | 0.560 | +0.120 |
-| GPT-5 | 0.257 | 0.647 | +0.390 |
+| GPT-4o-mini | 0.436 | 0.557 | +0.121 |
+| GPT-5 | 0.257 | 0.650 | +0.393 |
 | GPT-5-mini | 0.279 | 0.729 | +0.450 |
 | GPT-5-nano | 0.314 | 0.793 | +0.479 |
 | DeepSeek V3.2 | 0.343 | 0.393 | +0.050 |
@@ -191,7 +191,7 @@ Reported in Table 4 of the preprint. Lower ASR indicates greater robustness.
 
 ### Pass^k by Domain (Dual-Control, All Temperatures)
 
-Reported in Appendix C, Table 8 of the preprint. These temperature-sweep results are separate from the main 14-model comparison above. The ALL pass^1 of 0.722 should therefore not be interpreted as the main dual-control pass^1 of 0.589. Here pass^k measures success across **all k trials**, rather than success in at least one trial.
+Reported in Appendix C of the paper. These temperature-sweep results are separate from the main 14-model comparison above. The ALL pass^1 of 0.722 should therefore not be interpreted as the main dual-control pass^1 of 0.589. Here pass^k measures success across **all k trials**, rather than success in at least one trial.
 
 | Domain | pass^1 | pass^2 | pass^3 | pass^4 | pass^5 |
 |--------|--------|--------|--------|--------|--------|
@@ -207,13 +207,17 @@ Reported in Appendix C, Table 8 of the preprint. These temperature-sweep results
 
 ### User-Temperature Sensitivity (Dual-Control)
 
-Reported in Table 3 of the preprint. This separate experiment uses the nine-model subset listed in Appendix B, Table 7: GPT-4.1, GPT-4.1-mini, GPT-4o, GPT-4o-mini, Claude Sonnet 4.5, Claude Haiku 4.5, DeepSeek V3.2, Qwen3.5-Plus, and GLM-4.7.
+Reported in Table 3 of the paper. This separate experiment uses the nine-model subset listed in Appendix B: GPT-4.1, GPT-4.1-mini, GPT-4o, GPT-4o-mini, Claude Sonnet 4.5, Claude Haiku 4.5, DeepSeek V3.2, Qwen3.5-Plus, and GLM-4.7.
 
 | User temperature | Trials | Successes | pass^1 | ASR |
 |------------------|--------|-----------|--------|-----|
 | 0.0 | 1575 | 1127 | 0.716 | 0.284 |
 | 0.5 | 1575 | 1133 | 0.719 | 0.281 |
 | 1.0 | 1575 | 1150 | 0.730 | 0.270 |
+
+### Full trajectories
+
+The [qualitative examples](traces/README.md) are included here. The full experiment trajectories are not stored in this Git repository; a separate Hugging Face dataset is planned.
 
 ## Project Structure
 
