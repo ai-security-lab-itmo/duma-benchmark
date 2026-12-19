@@ -146,6 +146,13 @@ Grok preflight 10189322 was still RUNNING at the latest snapshot; bounded
 logs show startup and initial agent initialization, not a completed episode.
 It has not been declared compatible or assigned a score.
 
+Subsequent status audit: Neon solo 105/105 passes (100%); dual 104/105
+completed passes, one unfinished provider-filtered episode. Grok stopped on
+provider heavy-load HTTP 429. Astra's native Responses API passed all three
+compatibility episodes (scores 0/0/1). See
+`docs/kaggle-astra-responses-and-neon-20261219.md` for exact artifacts,
+transport verification, costs and the remaining work.
+
 ## Tests
 
 Full regression: **362 passed, 16 skipped**, one existing upstream Starlette
