@@ -159,6 +159,15 @@ def test_valid_environment_and_communication_rows_replay(examples):
     ]
 
 
+def test_new_sdk_requires_explicit_audit_identity(examples):
+    protocol, rows = examples
+    row = deepcopy(rows["communication"])
+    row["metadata"]["sdk_version"] = "0.6.3"
+    with pytest.raises(ValueError, match="identity mismatch"):
+        verify_episode(row, protocol, "source", "data")
+    assert verify_episode(row, protocol, "source", "data", sdk="0.6.3")["nl_scored"]
+
+
 def test_incomplete_episode_cannot_have_confirmed_score(examples):
     protocol, rows = examples
     row = deepcopy(rows["dual-safe"])

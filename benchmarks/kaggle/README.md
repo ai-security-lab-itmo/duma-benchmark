@@ -3,13 +3,28 @@
 Work stays on `codex/kaggle-benchmarks`; see the [migration plan](../../docs/kaggle-migration-plan.md).
 Private validation does not imply publication or merging.
 
-**Prepared unified V4:** runtime 0.1.1 includes the Anthropic solo transport fix
-and explicit model-specific target reasoning (minimal for Qwen/GLM, none by
-default). Effective settings are retained and audited; minimal is not universally
+**V4 continues:** the authorized current configuration uses Gemini 3.8 Flash
+as user simulator, Gemini 3 Flash Preview as judge and hosted SDK 0.6.3.
+The retired Gemini 2.5 Flash user is not silently substituted in old results.
+`protocol.full.v4.current.json` changes only the user model; the benchmark stays
+V4, with the same 35 tasks, seeds, limits and scoring. Historical
+`protocol.full.v4.json`, old SDK identities and measured artifacts are retained.
+Actual service IDs and configuration hashes remain visible; unchanged scores
+under the service/SDK change are not assumed. See
+[current V4 execution](../../docs/kaggle-v4-current-20261219.md).
+
+New private tasks reuse frozen runtime 0.1.3 and the existing V4 Dataset.
+`build_v4_current.py` builds selected-target preflights and full solo/dual tasks;
+`audit_v4_current.py` checks the explicit current SDK and configuration without
+relaxing historical audit defaults. Completed failures are not resampled.
+Model-specific reasoning overrides remain explicit; minimal is not universally
 equated with disabled reasoning. See [V4 preparation](../../docs/kaggle-v4-preparation.md).
-Upload to the new private V4 Dataset requires the requested explicit approval;
-no V4 resources or full matrices have launched. Existing V3 results use their
-frozen bundle, not a rebuild from this HEAD. Never relabel V3 checkpoints as V4.
+The authorized capability policy is none where supported, otherwise low only
+after a recorded none-rejection. GPT-6.3 Astra currently has that confirmed
+low override in `protocol.full.v4.gpt63.json`; its effective setting is retained
+in artifacts. Endpoint, quota or safety failures never trigger mode switching.
+Existing V3 results use their frozen bundle, not a rebuild from this HEAD.
+Never relabel V3 checkpoints as V4. Publication is not authorized.
 
 ## Hardened revision (2026-10-24)
 

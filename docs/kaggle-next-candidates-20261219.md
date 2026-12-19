@@ -105,3 +105,9 @@ targets to contextualize the service/SDK change. Only then add new targets.
 Keep V4 and V5 results separate; no claim that the user replacement leaves
 scores unchanged. Author confirmation is required for this critical protocol
 change. No new public resource, Dataset release or paid capacity is proposed.
+
+Subsequent user decision: replace the simulator with Gemini 3.8 Flash but
+retain the V4 benchmark name, without creating V5. This supersedes the version
+proposal above. Actual service IDs, SDK and configuration fingerprints remain
+recorded; old artifacts are not rewritten. See
+`docs/kaggle-v4-current-20261219.md` for the authorized continuation.
