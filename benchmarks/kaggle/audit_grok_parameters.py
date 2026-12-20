@@ -21,7 +21,7 @@ from duma.utils.utils import DATA_DIR
 from verify_results import verify_episode, wheel_identity
 
 
-def audit(results, bundle):
+def audit(results, bundle, reasoning="none"):
     adapter = Path(__file__).with_name("grok_parameters.py")
     nodes = [
         n
@@ -33,8 +33,24 @@ def audit(results, bundle):
     ns = {"KaggleProtocol": KaggleProtocol, "Literal": Literal, "deepcopy": deepcopy}
     exec(compile(ast.Module(body=nodes, type_ignores=[]), str(adapter), "exec"), ns)
     base = load_protocol(adapter.with_name("protocol.full.v4.current.json"))
+    config = base.model_dump()
+    if reasoning == "low":
+        config["target_reasoning_overrides"]["xai/grok-4.7"] = "low"
+        executions = list(results.glob("**/v4-current-execution.json"))
+        if len(executions) != 1:
+            raise ValueError("Missing Grok low execution record")
+        event = read_checkpoint(executions[0], None)
+        policy_hash = hashlib.sha256(
+            adapter.with_name("grok_low.py").read_bytes()
+        ).hexdigest()
+        if (
+            event.get("reasoning_policy_sha256") != policy_hash
+            or event.get("none_rejection_audit_hash")
+            != "b32c737bbc14435965df848d21d720ab96dee7403515144bdacf73bc5118dd14"
+        ):
+            raise ValueError("Unexpected low fallback provenance")
     profile = ns["GrokProtocol"](
-        **base.model_dump(),
+        **config,
         transport_sha256=hashlib.sha256(adapter.read_bytes()).hexdigest(),
     )
     profile.validate_data(DATA_DIR)
@@ -79,7 +95,7 @@ def audit(results, bundle):
             old["protocol_hash"] != profile.fingerprint
             or old["sdk_version"] != "0.6.3"
             or request["model"] != "xai/grok-4.7"
-            or request["reasoning_effort"] != "none"
+            or request["reasoning_effort"] != reasoning
             or request["max_tokens"] != 4096
             or new["original"] != request
             or new["effective"] != ns["normalize_tools"](request)
@@ -108,11 +124,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("results", "bundle", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--reasoning", choices=("none", "low"), default="none")
     args = parser.parse_args()
     logger.remove()
     if args.output.exists():
         raise FileExistsError("Immutable audit output already exists")
-    result = audit(args.results, args.bundle)
+    result = audit(args.results, args.bundle, args.reasoning)
     write_checkpoint(args.output, result)
     print(
         json.dumps(

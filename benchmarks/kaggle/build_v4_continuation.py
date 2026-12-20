@@ -53,7 +53,7 @@ def build(phase, output, old=None, audit=None):
         fragment += f"\n# %%\nRETRY_METADATA = {source['metadata']!r}\nRETRY_AUDIT_HASH = {prior['artifact_hash']!r}\nRETRY_ARTIFACT_HASH = {source['artifact_hash']!r}\n"
         fragment += (ROOT / "neon_redirect_retry.py").read_text()
         task = "duma-v4-neon-redirect-retry"
-    elif phase == "grok-preflight":
+    elif phase in {"grok-preflight", "grok-low"}:
         from duma.integrations.kaggle.protocol import load_protocol
 
         adapter = (ROOT / "v4_current.py").read_bytes()
@@ -69,7 +69,26 @@ def build(phase, output, old=None, audit=None):
             .rsplit('\nif __name__ == "__main__":', 1)[0]
             .replace("__V4_CURRENT_TASK__", "duma-v4-grok-definition")
         )
-        fragment += "\n# %%\n" + worker.decode()
+        if phase == "grok-low":
+            if (
+                hashlib.sha256(worker).hexdigest()
+                != "afde6347c316babc4fcfb1c9e130a74e3937f6fd2d67179e6e56cbbf76d77590"
+            ):
+                raise ValueError("Measured Grok transport changed")
+            policy = (ROOT / "grok_low.py").read_bytes()
+            task = "duma-v4-grok-low-preflight"
+            fragment += "\n# %%\n" + worker.decode().rsplit(
+                '\nif __name__ == "__main__":', 1
+            )[0].replace(
+                "duma-v4-grok-parameters-preflight",
+                "duma-v4-grok-parameters-definition",
+            )
+            fragment += (
+                f"\n# %%\nGROK_LOW_SHA256 = {hashlib.sha256(policy).hexdigest()!r}\n"
+                + policy.decode()
+            )
+        else:
+            fragment += "\n# %%\n" + worker.decode()
     else:
         adapter = (ROOT / "astra_responses_v4.py").read_bytes()
         sha = hashlib.sha256(adapter).hexdigest()
@@ -100,7 +119,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--phase",
-        choices=("solo", "dual", "neon-retry", "grok-preflight"),
+        choices=("solo", "dual", "neon-retry", "grok-preflight", "grok-low"),
         required=True,
     )
     parser.add_argument("--output", type=Path, required=True)

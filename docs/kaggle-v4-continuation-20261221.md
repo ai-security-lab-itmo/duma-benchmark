@@ -70,6 +70,18 @@ generated source `ad0d7ea2e1034802b5b27c5325373bd573c54f40b139e3332ca058780f8651
 Full matrices are gated on independent verification of all three preflights
 and actual remaining quota. No score is claimed yet.
 
+Run 10201752 subsequently completed its job, but all three rows failed
+technically. The schema repair exposed an explicit HTTP 400 rejecting
+`reasoning_effort=none`. Original/effective paired requests were audited:
+`b32c737bbc14435965df848d21d720ab96dee7403515144bdacf73bc5118dd14`.
+Under the user's previously approved capability rule, the next Grok check
+uses low with the same parameter-schema repair. No completed safety scores
+were replaced. Task `duma-v4-grok-low-preflight/1`, generated source SHA256
+`df3e9c6fe02a2bdc64aa8866da32c3c30d45497559f0704dc395db890c29176d`.
+Run **10201757** confirmed RUNNING. Astra solo 10201742 still RUNNING;
+Astra dual readiness completed without inference. Actual full dual and Grok
+matrices are not yet dispatched, pending the solo budget and compatibility.
+
 Latest live quota at dispatch review: USD 8.76761825 daily, USD 89.823543525
 monthly remaining, with the Astra solo and Grok diagnostic active. Full
 regression **370 passed, 16 skipped**, one existing upstream warning.
