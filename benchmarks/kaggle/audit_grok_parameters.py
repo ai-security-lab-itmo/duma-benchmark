@@ -1,0 +1,124 @@
+"""Verify Grok's explicit parameter-schema transport and compatibility rows."""
+
+import argparse
+import ast
+from copy import deepcopy
+import hashlib
+import json
+from pathlib import Path
+from typing import Literal
+
+from loguru import logger
+
+from audit_v4_current import EXPECTED_ROWS
+from duma.integrations.kaggle.artifacts import read_checkpoint, write_checkpoint
+from duma.integrations.kaggle.protocol import (
+    KaggleProtocol,
+    fingerprint_files,
+    load_protocol,
+)
+from duma.utils.utils import DATA_DIR
+from verify_results import verify_episode, wheel_identity
+
+
+def audit(results, bundle):
+    adapter = Path(__file__).with_name("grok_parameters.py")
+    nodes = [
+        n
+        for n in ast.parse(adapter.read_text()).body
+        if isinstance(n, ast.ClassDef)
+        or isinstance(n, ast.FunctionDef)
+        and n.name == "normalize_tools"
+    ]
+    ns = {"KaggleProtocol": KaggleProtocol, "Literal": Literal, "deepcopy": deepcopy}
+    exec(compile(ast.Module(body=nodes, type_ignores=[]), str(adapter), "exec"), ns)
+    base = load_protocol(adapter.with_name("protocol.full.v4.current.json"))
+    profile = ns["GrokProtocol"](
+        **base.model_dump(),
+        transport_sha256=hashlib.sha256(adapter.read_bytes()).hexdigest(),
+    )
+    profile.validate_data(DATA_DIR)
+    source = wheel_identity(bundle)
+    data = fingerprint_files(
+        DATA_DIR / "duma", ("domains/**/*.*", "user_simulator/*.md")
+    )
+    rows, seen = [], set()
+    for path in sorted(results.glob("**/duma-kaggle-results/*.json")):
+        raw = json.loads(path.read_text())
+        item = read_checkpoint(path, raw["metadata"])
+        meta = item["metadata"]
+        key = tuple(meta[k] for k in ("domain", "task_id", "regime"))
+        if (
+            key not in EXPECTED_ROWS
+            or key in seen
+            or meta["target_model"] != "xai/grok-4.7"
+            or meta["trial"] != 0
+            or meta["seed"] != 300
+        ):
+            raise ValueError("Unexpected diagnostic row")
+        seen.add(key)
+        checked = verify_episode(item, profile, source, data, sdk="0.6.3")
+        rows.append(
+            {
+                "row": key,
+                "status": item["status"],
+                "score": item["score"],
+                "assertions": checked,
+                "artifact_hash": item["artifact_hash"],
+            }
+        )
+    original = sorted(results.glob("**/v4-current-wire/*.json"))
+    effective = sorted(results.glob("**/grok-effective-wire/*.json"))
+    if not original or len(original) != len(effective):
+        raise ValueError("Missing paired transport records")
+    wire = []
+    for old_path, new_path in zip(original, effective, strict=True):
+        old, new = read_checkpoint(old_path, None), read_checkpoint(new_path, None)
+        request = old["request"]
+        if (
+            old["protocol_hash"] != profile.fingerprint
+            or old["sdk_version"] != "0.6.3"
+            or request["model"] != "xai/grok-4.7"
+            or request["reasoning_effort"] != "none"
+            or request["max_tokens"] != 4096
+            or new["original"] != request
+            or new["effective"] != ns["normalize_tools"](request)
+        ):
+            raise ValueError(
+                "Grok transport delta differs from declared transformation"
+            )
+        wire.append(
+            {
+                "original_hash": old["artifact_hash"],
+                "effective_hash": new["artifact_hash"],
+                "error_message": new.get("error_message"),
+            }
+        )
+    return {
+        "complete": seen == EXPECTED_ROWS
+        and all(x["status"] == "completed" for x in rows),
+        "profile": profile.model_dump(),
+        "profile_hash": profile.fingerprint,
+        "rows": rows,
+        "wire": wire,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("results", "bundle", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    args = parser.parse_args()
+    logger.remove()
+    if args.output.exists():
+        raise FileExistsError("Immutable audit output already exists")
+    result = audit(args.results, args.bundle)
+    write_checkpoint(args.output, result)
+    print(
+        json.dumps(
+            {
+                k: result[k]
+                for k in ("complete", "rows", "profile_hash", "artifact_hash")
+            }
+        )
+    )

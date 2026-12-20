@@ -100,3 +100,8 @@ transport. No valid policy failures were resampled.
 
 Full regression: **367 passed, 16 skipped**, one existing upstream warning.
 Focused Responses tests: **5 passed**; Ruff passed for the new modules/tests.
+
+On 2026-12-21, the single unfinished Neon redirect episode was successfully
+retried and independently merged. Both matrices now have 105/105 passes;
+Pass^1/2/3 are all 100%. Astra full solo and Grok schema-compatible diagnostics
+were dispatched. See `docs/kaggle-v4-continuation-20261221.md`.
