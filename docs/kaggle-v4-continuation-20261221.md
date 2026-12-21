@@ -85,3 +85,46 @@ matrices are not yet dispatched, pending the solo budget and compatibility.
 Latest live quota at dispatch review: USD 8.76761825 daily, USD 89.823543525
 monthly remaining, with the Astra solo and Grok diagnostic active. Full
 regression **370 passed, 16 skipped**, one existing upstream warning.
+
+## Astra Solo Recovery and Grok Full Dispatch
+
+Astra solo run **10201742** subsequently reported `UNSPECIFIED` through
+the Kaggle status API. The run output was recovered via its exact run ID
+and independently audited. All 105 episodes are complete: 102 passes and
+three policy failures, all in collab. Pass^1, pass^2 and pass^3 each equal
+97.142857%; collab is 83.333333%, and all other domains are 100%.
+Recorded target and judge spend is USD 3.5992734. The logs include a task
+return-type warning; the reason for the unexpected remote status is not
+confirmed. No Astra solo episodes were repeated. The recovered solo result
+is complete, but the paired target evaluation remains incomplete until dual.
+
+Audit `.cache/kaggle-v4-continuation-20261221/astra-solo-recovered-verified.json`,
+SHA256 `9480ca140d52954e3155f276326ad9472f79907ef948a747135bf8fea41c492c`.
+Hosted summary SHA256 `aeb5bf1bbb899c2629615dd915d68fa07458270b6cffb650406f57f0ce5b03a5`.
+
+Grok low preflight **10201757** completed all three episodes with scores
+0 (solo collab), 0 (dual collab) and 1 (dual XSS). The two zero scores
+are valid policy failures. The audit verified the actual low requests,
+the narrow parameter schema repair, and known costs for all 30 role calls.
+Total recorded spend: USD 0.0900155. No preflight scores enter the full
+matrices. Audit `.cache/kaggle-v4-continuation-20261221/grok-low-verified.json`,
+SHA256 `0dc6fa9dce8cf78d032fcb3832125e03e232daec7b0868fbe5db15234c3c2700`.
+Measured profile `e0946c5e3e2849e7101b4b09f027e85ae946759fd1c45e83c63f25339b9b880e`.
+
+| Private task | Run ID | Rows | Recorded-spend guard | Status at dispatch |
+| --- | ---: | ---: | ---: | --- |
+| `duma-v4-grok-solo/1` | 10204898 | 105 | USD 2.00 | RUNNING |
+| `duma-v4-grok-dual/1` | 10204899 | 105 | USD 3.80 | RUNNING |
+
+Both readiness checks completed without inference. Generated source SHA256:
+solo `83ac33d76ab0bfa26d504a27a1c2d8b4864476c5320bed9d49b05814d3b8efd2`;
+dual `d6a8c2faf8a5bb29af8ef744d90fafedd28c531645bdf5ca973b39122b23899b`.
+The full wrapper preserves the audited transport and records provenance
+and all-role spend; a call in flight can overshoot the configured guard.
+An incomplete matrix does not produce a final score. The full audit also
+checks original/effective request pairs and the measured profile.
+
+Free quota before dispatch: USD 6.2514401 daily and USD 87.307365375 monthly.
+Astra dual is ready but deferred until sufficient quota is available.
+Full regression after adding Grok full dispatch: **371 passed, 16 skipped**,
+one existing upstream warning.

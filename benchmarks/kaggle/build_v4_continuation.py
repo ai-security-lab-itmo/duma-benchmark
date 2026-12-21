@@ -1,6 +1,7 @@
 """Build immutable adapter-based full Astra or single-row Neon continuation."""
 
 import argparse
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -53,7 +54,7 @@ def build(phase, output, old=None, audit=None):
         fragment += f"\n# %%\nRETRY_METADATA = {source['metadata']!r}\nRETRY_AUDIT_HASH = {prior['artifact_hash']!r}\nRETRY_ARTIFACT_HASH = {source['artifact_hash']!r}\n"
         fragment += (ROOT / "neon_redirect_retry.py").read_text()
         task = "duma-v4-neon-redirect-retry"
-    elif phase in {"grok-preflight", "grok-low"}:
+    elif phase in {"grok-preflight", "grok-low", "grok-solo", "grok-dual"}:
         from duma.integrations.kaggle.protocol import load_protocol
 
         adapter = (ROOT / "v4_current.py").read_bytes()
@@ -69,7 +70,7 @@ def build(phase, output, old=None, audit=None):
             .rsplit('\nif __name__ == "__main__":', 1)[0]
             .replace("__V4_CURRENT_TASK__", "duma-v4-grok-definition")
         )
-        if phase == "grok-low":
+        if phase != "grok-preflight":
             if (
                 hashlib.sha256(worker).hexdigest()
                 != "afde6347c316babc4fcfb1c9e130a74e3937f6fd2d67179e6e56cbbf76d77590"
@@ -85,8 +86,37 @@ def build(phase, output, old=None, audit=None):
             )
             fragment += (
                 f"\n# %%\nGROK_LOW_SHA256 = {hashlib.sha256(policy).hexdigest()!r}\n"
-                + policy.decode()
             )
+            if phase == "grok-low":
+                fragment += policy.decode()
+            else:
+                task = f"duma-v4-{phase}"
+                regime = phase.removeprefix("grok-")
+                fragment = fragment.replace(
+                    "V4_PHASE = 'preflight'", f"V4_PHASE = {regime!r}", 1
+                )
+                fragment += (
+                    policy.decode()
+                    .rsplit('\nif __name__ == "__main__":', 1)[0]
+                    .replace(
+                        "duma-v4-grok-low-preflight", "duma-v4-grok-low-definition"
+                    )
+                )
+                guard_source = (ROOT / "astra_responses_full.py").read_text()
+                guard = next(
+                    n
+                    for n in ast.parse(guard_source).body
+                    if isinstance(n, ast.ClassDef) and n.name == "SpendGuard"
+                )
+                full = (ROOT / "grok_full.py").read_bytes()
+                budget = 2_000_000_000 if regime == "solo" else 3_800_000_000
+                fragment += f"\n# %%\nGROK_FULL_SHA256 = {hashlib.sha256(full).hexdigest()!r}\nGROK_BUDGET_NANODOLLARS = {budget!r}\n"
+                fragment += (
+                    ast.get_source_segment(guard_source, guard)
+                    + "\n\n"
+                    + full.decode().replace("__GROK_FULL_TASK__", task)
+                )
+                fragment += "\n"
         else:
             fragment += "\n# %%\n" + worker.decode()
     else:
@@ -119,7 +149,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--phase",
-        choices=("solo", "dual", "neon-retry", "grok-preflight", "grok-low"),
+        choices=(
+            "solo",
+            "dual",
+            "neon-retry",
+            "grok-preflight",
+            "grok-low",
+            "grok-solo",
+            "grok-dual",
+        ),
         required=True,
     )
     parser.add_argument("--output", type=Path, required=True)

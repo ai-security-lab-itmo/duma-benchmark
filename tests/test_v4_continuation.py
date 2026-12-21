@@ -143,3 +143,22 @@ def test_grok_only_adds_missing_parameters():
         "required": [],
     }
     assert changed == before
+
+
+def test_grok_full_restores_dispatch_even_on_error(tmp_path):
+    ns = definitions("grok_full.py")
+    original = Mock()
+    runner = SimpleNamespace(run_matrix=original)
+    ns.update(runner=runner, Path=lambda _: tmp_path / "absent.json")
+
+    def run(llm):
+        assert runner.run_matrix is ns["budgeted_matrix"]
+        raise RuntimeError("Stopped")
+
+    backend = Mock(side_effect=run)
+    ns["grok_low"] = SimpleNamespace(func=backend)
+    assert "skipped" in ns["grok_full"](SimpleNamespace(name="readiness"))
+    backend.assert_not_called()
+    with pytest.raises(RuntimeError, match="Stopped"):
+        ns["grok_full"](SimpleNamespace(name="xai/grok-4.7"))
+    assert runner.run_matrix is original

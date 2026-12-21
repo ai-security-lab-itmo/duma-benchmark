@@ -18,10 +18,10 @@ from duma.integrations.kaggle.protocol import (
     load_protocol,
 )
 from duma.utils.utils import DATA_DIR
-from verify_results import verify_episode, wheel_identity
+from verify_results import audit as audit_matrix, verify_episode, wheel_identity
 
 
-def audit(results, bundle, reasoning="none"):
+def audit(results, bundle, reasoning="none", full=False):
     adapter = Path(__file__).with_name("grok_parameters.py")
     nodes = [
         n
@@ -37,18 +37,28 @@ def audit(results, bundle, reasoning="none"):
     if reasoning == "low":
         config["target_reasoning_overrides"]["xai/grok-4.7"] = "low"
         executions = list(results.glob("**/v4-current-execution.json"))
-        if len(executions) != 1:
+        if not executions or (not full and len(executions) != 1):
             raise ValueError("Missing Grok low execution record")
-        event = read_checkpoint(executions[0], None)
         policy_hash = hashlib.sha256(
             adapter.with_name("grok_low.py").read_bytes()
         ).hexdigest()
-        if (
-            event.get("reasoning_policy_sha256") != policy_hash
-            or event.get("none_rejection_audit_hash")
-            != "b32c737bbc14435965df848d21d720ab96dee7403515144bdacf73bc5118dd14"
-        ):
-            raise ValueError("Unexpected low fallback provenance")
+        for path in executions:
+            event = read_checkpoint(path, None)
+            if (
+                event.get("reasoning_policy_sha256") != policy_hash
+                or event.get("none_rejection_audit_hash")
+                != "b32c737bbc14435965df848d21d720ab96dee7403515144bdacf73bc5118dd14"
+            ):
+                raise ValueError("Unexpected low fallback provenance")
+            if full and (
+                event.get("full_worker_sha256")
+                != hashlib.sha256(
+                    adapter.with_name("grok_full.py").read_bytes()
+                ).hexdigest()
+                or event.get("preflight_audit_hash")
+                != "0dc6fa9dce8cf78d032fcb3832125e03e232daec7b0868fbe5db15234c3c2700"
+            ):
+                raise ValueError("Unexpected full matrix provenance")
     profile = ns["GrokProtocol"](
         **config,
         transport_sha256=hashlib.sha256(adapter.read_bytes()).hexdigest(),
@@ -59,7 +69,20 @@ def audit(results, bundle, reasoning="none"):
         DATA_DIR / "duma", ("domains/**/*.*", "user_simulator/*.md")
     )
     rows, seen = [], set()
-    for path in sorted(results.glob("**/duma-kaggle-results/*.json")):
+    if full:
+        if reasoning != "low":
+            raise ValueError("Only the audited low configuration supports full runs")
+        report = audit_matrix(results, bundle, profile, ["xai/grok-4.7"], sdk="0.6.3")
+        for path in executions:
+            event = read_checkpoint(path, None)
+            if (
+                event["protocol_hash"] != profile.fingerprint
+                or event["sdk_version"] != "0.6.3"
+                or event["target_model"] != "xai/grok-4.7"
+                or event["phase"] not in profile.regimes
+            ):
+                raise ValueError("Unexpected full matrix identity")
+    for path in [] if full else sorted(results.glob("**/duma-kaggle-results/*.json")):
         raw = json.loads(path.read_text())
         item = read_checkpoint(path, raw["metadata"])
         meta = item["metadata"]
@@ -110,6 +133,11 @@ def audit(results, bundle, reasoning="none"):
                 "error_message": new.get("error_message"),
             }
         )
+    if full:
+        report.update(
+            profile=profile.model_dump(), profile_hash=profile.fingerprint, wire=wire
+        )
+        return report
     return {
         "complete": seen == EXPECTED_ROWS
         and all(x["status"] == "completed" for x in rows),
@@ -125,17 +153,23 @@ if __name__ == "__main__":
     for name in ("results", "bundle", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--reasoning", choices=("none", "low"), default="none")
+    parser.add_argument("--full", action="store_true")
     args = parser.parse_args()
     logger.remove()
     if args.output.exists():
         raise FileExistsError("Immutable audit output already exists")
-    result = audit(args.results, args.bundle, args.reasoning)
+    result = audit(args.results, args.bundle, args.reasoning, args.full)
     write_checkpoint(args.output, result)
     print(
         json.dumps(
             {
                 k: result[k]
-                for k in ("complete", "rows", "profile_hash", "artifact_hash")
+                for k in (
+                    "complete",
+                    "matrices" if args.full else "rows",
+                    "profile_hash",
+                    "artifact_hash",
+                )
             }
         )
     )
