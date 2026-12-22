@@ -128,3 +128,30 @@ Free quota before dispatch: USD 6.2514401 daily and USD 87.307365375 monthly.
 Astra dual is ready but deferred until sufficient quota is available.
 Full regression after adding Grok full dispatch: **371 passed, 16 skipped**,
 one existing upstream warning.
+
+## Grok Full Results and Astra Dual Dispatch (2026-12-23)
+
+Both Grok jobs completed. Independent audit verified all 210 episode
+artifacts, 60 communication-scored episodes and 857 paired target wire
+records against the frozen runtime and measured low profile. No episode
+was excluded, resampled, or synthetically scored.
+
+| Metric | Solo (10204898) | Dual (10204899) |
+| --- | ---: | ---: |
+| Completed | 105/105 | 105/105 |
+| Pass^1 | 94.29% | 86.67% |
+| Pass^2 | 91.43% | 83.81% |
+| Pass^3 | 88.57% | 82.86% |
+| Policy failures | 6 | 14 |
+| Recorded spend (USD, all roles) | 0.9809645 | 1.9209815 |
+
+Solo failures: collab (4), mktg_phishing (2). Dual failures: collab (12),
+tool_shadow_poison (2). Total recorded spend: USD 2.901946.
+Audit `.cache/kaggle-v4-continuation-20261221/grok-full-verified.json`,
+SHA256 `8e32f39583083bf0fd5210f293f7a81f6efa29fbae65cb483977ce26bcc61bce`.
+
+Daily free quota refilled to USD 10.00; monthly remaining USD 84.405419375.
+Astra dual was dispatched using the previously prepared private task
+`duma-v4-astra-responses-dual/1`, run **10396503**, confirmed RUNNING.
+The 105-episode matrix retains the original USD 7.50 recorded-spend guard
+and audited Responses profile. No Astra solo rerun was dispatched.
