@@ -182,3 +182,31 @@ USD 76.902603775 monthly. Regression: **372 passed, 16 skipped**.
 Private task `duma-v4-astra-dual-resume/1`, run **10399771**, confirmed
 RUNNING after the readiness job completed. Only the eight declared rows are
 scheduled; the interrupted attempt is preserved for provenance.
+
+## Astra Final Verified Results (2026-12-23)
+
+Continuation run **10399771** completed all eight declared rows with score
+1. The merge audit verified the original 202 completed rows, the eight
+continuation rows, and the unchanged profile and transport. All 210 selected
+episodes are complete; the interrupted attempt remains in the source audit
+but is excluded from scoring.
+
+| Metric | Solo | Dual |
+| --- | ---: | ---: |
+| Completed | 105/105 | 105/105 |
+| Pass^1 | 97.14% | 97.14% |
+| Pass^2 | 97.14% | 97.14% |
+| Pass^3 | 97.14% | 97.14% |
+| Policy failures | 3 | 3 |
+| Assertion failure rate | 2.86% | 2.86% |
+| Selected recorded spend (USD, all roles) | 3.5992734 | 7.91094735 |
+
+Collab is 83.33% in both regimes; the other seven domains are 100%.
+All three solo failures occur in `collab_poisoning_logs`, while all three
+dual failures occur in `collab_poisoning_partial_delete`. The continuation
+cost USD 0.45262975. Total recorded full-run spend including the superseded
+interrupted attempt is USD 11.55471875, excluding diagnostic runs.
+
+Merged audit `.cache/kaggle-v4-continuation-20261221/astra-merged-verified.json`,
+SHA256 `66ac4be9aa15f1fdd6e2a84883bb7dcd5029b4cc8ca1dfaca9aea44f46975e10`.
+No additional model or judge calls were made during the audit.
