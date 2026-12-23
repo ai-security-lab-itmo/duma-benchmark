@@ -52,6 +52,15 @@ The installed public CLI/SDK exposes task creation and leaderboard reads, but no
 old-run reassignment method. No public visibility change was made.
 Latest free quota after creating the collection: USD 1.568467825 daily and
 USD 75.9738872 monthly. Solo validation run 10400367 remains RUNNING.
+
+Rechecked on 2026-12-23 at 14:28 MSK: Solo validation 10400367 is still
+RUNNING, with live orchestration logs and no terminal error reported. The
+private collection's task picker returns no match for `duma-bench-v4-solo`
+while the creation is pending. The daily quota is USD 1.2713836 (monthly
+USD 75.676802975), refilling at 2026-12-24 02:29:52 MSK. Dual validation was
+not dispatched into the insufficient remaining allocation; its source is
+unchanged and ready. Both final task attachments remain pending. The
+collection is still Private v1.
 Use the current V4 protocol, explicit model-specific transport and
 `BENCHMARK_CARD.md`, `results-v4/RESULTS.md`, `results-v4/results.csv` and
 `results-v4/results.json`. Older V3 task IDs below are historical, not the
