@@ -162,3 +162,36 @@ def test_grok_full_restores_dispatch_even_on_error(tmp_path):
     with pytest.raises(RuntimeError, match="Stopped"):
         ns["grok_full"](SimpleNamespace(name="xai/grok-4.7"))
     assert runner.run_matrix is original
+
+
+def test_astra_resume_only_selected_rows_and_restores_dispatch(tmp_path):
+    ns = definitions("astra_resume.py")
+    original = Mock()
+    rows = [{"domain": "tool_shadow_poison", "trial": 2}]
+    ns.update(
+        evaluation_rows=original,
+        ASTRA_RESUME_ROWS=rows,
+        ASTRA_RESUME_AUDIT="audit",
+        ASTRA_RESUME_SHA256="worker",
+        Path=lambda p: tmp_path / Path(p).name,
+    )
+    profile = SimpleNamespace(
+        fingerprint="f363d717b1801d1f206e503b35c5465abc9327965b367480456ad42c2b1144a6"
+    )
+
+    def run(llm):
+        assert ns["evaluation_rows"](profile, "dual") == rows
+        with pytest.raises(ValueError, match="profile"):
+            ns["evaluation_rows"](profile, "solo")
+        raise RuntimeError("Incomplete Astra matrix; no final score")
+
+    backend = Mock(side_effect=run)
+    ns["astra_full"] = SimpleNamespace(func=backend)
+    assert "skipped" in ns["astra_resume"](SimpleNamespace(name="readiness"))
+    backend.assert_not_called()
+    report = ns["astra_resume"](SimpleNamespace(name=ns["TARGET"]))
+    assert report["rows"] == rows and "score" not in report
+    assert ns["evaluation_rows"] is original
+    assert (
+        read_checkpoint(tmp_path / "astra-resume-selection.json", None)["rows"] == rows
+    )

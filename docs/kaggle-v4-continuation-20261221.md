@@ -155,3 +155,30 @@ Astra dual was dispatched using the previously prepared private task
 `duma-v4-astra-responses-dual/1`, run **10396503**, confirmed RUNNING.
 The 105-episode matrix retains the original USD 7.50 recorded-spend guard
 and audited Responses profile. No Astra solo rerun was dispatched.
+
+## Astra Dual Quota Stop and Selective Continuation (2026-12-23)
+
+Run **10396503** returned `UNSPECIFIED` in Kaggle. The exact run-ID output
+archive was recovered and independently verified: 98/105 observed, with
+97 completed episodes (94 passes, three collab policy failures) and one
+technical error. The hosted summary explicitly records the free-quota
+reservation limit at USD 7.5028156. The seven unattempted and one
+interrupted rows all belong to tool_shadow_poison. No final dual score
+is assigned before those eight rows complete.
+
+Paired audit (including the intact 105 solo rows):
+`.cache/kaggle-v4-continuation-20261221/astra-paired-verified.json`,
+SHA256 `cf92fe1fd301e18095a0b3fc58c23802c78738a31beef17df3311cdcb288d353`.
+Interrupted row artifact `01f23e2c2681335a56b82d1f589595a610770605516de5252cefa046fa2ae055`.
+The continuation builder computes the exact eight missing rows from the
+checksummed source artifacts. It reuses the unchanged Responses worker and
+profile, with a USD 1.80 recorded-spend guard; previously completed rows are
+never submitted again. The merge auditor independently replays the original
+and continuation artifacts and selects only completed continuation rows.
+Generated resume source SHA256
+`fac9adcdef602a0710bea0abcd39cefb1979c0332015ac423120a740959931be`.
+Free quota before continuation preparation: USD 2.4971844 daily,
+USD 76.902603775 monthly. Regression: **372 passed, 16 skipped**.
+Private task `duma-v4-astra-dual-resume/1`, run **10399771**, confirmed
+RUNNING after the readiness job completed. Only the eight declared rows are
+scheduled; the interrupted attempt is preserved for provenance.

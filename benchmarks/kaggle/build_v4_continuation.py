@@ -126,10 +126,30 @@ def build(phase, output, old=None, audit=None):
             raise ValueError("Measured Responses adapter changed")
         worker = (ROOT / "astra_responses_full.py").read_bytes()
         worker_sha = hashlib.sha256(worker).hexdigest()
-        task = f"duma-v4-astra-responses-{phase}"
-        fragment = f"ASTRA_ADAPTER_SHA256 = {sha!r}\nASTRA_REGIME = {phase!r}\nASTRA_FULL_SHA256 = {worker_sha!r}\nASTRA_BUDGET_NANODOLLARS = 7_500_000_000\n"
+        regime = "dual" if phase == "astra-resume" else phase
+        task = f"duma-v4-astra-responses-{regime}"
+        budget = 1_800_000_000 if phase == "astra-resume" else 7_500_000_000
+        fragment = f"ASTRA_ADAPTER_SHA256 = {sha!r}\nASTRA_REGIME = {regime!r}\nASTRA_FULL_SHA256 = {worker_sha!r}\nASTRA_BUDGET_NANODOLLARS = {budget!r}\n"
         fragment += adapter.decode().rsplit('\nif __name__ == "__main__":', 1)[0]
-        fragment += "\n# %%\n" + worker.decode().replace("__ASTRA_FULL_TASK__", task)
+        if phase == "astra-resume":
+            from audit_astra_full import load_items, select_pending
+            from audit_astra_responses import load_profile
+
+            prior = read_checkpoint(audit, None)
+            rows = select_pending(load_items(old), load_profile(), prior)
+            if worker_sha != prior["worker_sha256"]:
+                raise ValueError("Measured Astra worker changed")
+            resume = (ROOT / "astra_resume.py").read_bytes()
+            fragment += "\n# %%\n" + worker.decode().rsplit(
+                '\nif __name__ == "__main__":', 1
+            )[0].replace("__ASTRA_FULL_TASK__", "duma-v4-astra-full-definition")
+            fragment += f"\n# %%\nASTRA_RESUME_ROWS = {rows!r}\nASTRA_RESUME_AUDIT = {prior['artifact_hash']!r}\nASTRA_RESUME_SHA256 = {hashlib.sha256(resume).hexdigest()!r}\n"
+            fragment += resume.decode()
+            task = "duma-v4-astra-dual-resume"
+        else:
+            fragment += "\n# %%\n" + worker.decode().replace(
+                "__ASTRA_FULL_TASK__", task
+            )
     content = bootstrap + "\n# %%\n" + fragment
     compile(content, str(output), "exec")
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -157,6 +177,7 @@ if __name__ == "__main__":
             "grok-low",
             "grok-solo",
             "grok-dual",
+            "astra-resume",
         ),
         required=True,
     )
