@@ -1,5 +1,9 @@
 # DUMA-Bench: Interactive Agent Security
 
+Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-bench
+(v1). The description and separate historical Solo/Dual tables are saved and
+rendered. The two native task attachments remain pending validation.
+
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
 Each target is evaluated in two regimes: **Solo** (static user ticket) and

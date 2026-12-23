@@ -16,10 +16,15 @@
   awaiting sufficient free quota for automatic validation.
 - [ ] Private task creation and successful actual hosted validation of both;
   automatic task validation uses model quota, so check available budget first.
-- [ ] Create one private collection, attach these two scored tasks and confirm
-  distinct Solo/Dual columns. Verify what the native leaderboard displays.
-- [ ] Historical archive available on the collection page, separately from
-  native task scores. No supported score-import operation was found in the
+- [x] Created one private collection `ivanblch/duma-bench`, version 1,
+  confirmed Private in Safari. Description, preprint and archive links saved.
+- [ ] Attach the two final scored tasks and confirm distinct native Solo/Dual
+  columns. Solo validation is still running and the task picker does not yet
+  find the final named task. Dual has not been created due to free quota.
+- [x] Historical archive linked on the collection page and historical Solo
+  (16 strict rows) and Dual (15 strict rows) tables rendered as separate
+  sections, with all supplementary/unscored models identified. No supported
+  score-import operation was found in the
   installed CLI/SDK; do not generate fake task runs to move scores.
 - [ ] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
@@ -28,8 +33,9 @@
 
 ### Collection draft
 
-Title: DUMA-Bench: Interactive Agent Security. Suggested slug: `duma-bench`
-(verify availability in web UI). Tasks: `duma-bench-v4-solo`,
+Title: DUMA-Bench: Interactive Agent Security. Collection URL:
+https://www.kaggle.com/benchmarks/ivanblch/duma-bench (private v1).
+Tasks: `duma-bench-v4-solo`,
 `duma-bench-v4-dual`. Both are real evaluations and return mean compliance as
 a float, never historical constants. The collection description carries the
 preprint and historical tables; native scores are produced by actual task
@@ -40,11 +46,12 @@ equivalent full-regime scores.
 
 Historical snapshot: `ivanblch/duma-bench-v4-historical-results/1` (private).
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
-Collection metadata draft: `COLLECTION_DRAFT.md`. Collection creation requires
-an authenticated Kaggle web session; the in-app browser showed Login/Sign Up.
+Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
+Safari session was used to create the collection and verify rendered results.
 The installed public CLI/SDK exposes task creation and leaderboard reads, but no
-collection-creation or old-run reassignment method; the collection is not yet
-created. No public visibility change was made.
+old-run reassignment method. No public visibility change was made.
+Latest free quota after creating the collection: USD 1.568467825 daily and
+USD 75.9738872 monthly. Solo validation run 10400367 remains RUNNING.
 Use the current V4 protocol, explicit model-specific transport and
 `BENCHMARK_CARD.md`, `results-v4/RESULTS.md`, `results-v4/results.csv` and
 `results-v4/results.json`. Older V3 task IDs below are historical, not the
