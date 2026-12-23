@@ -1,10 +1,10 @@
-# DUMA-Bench: Interactive Agent Security (Hardened V3)
+# DUMA-Bench: Interactive Agent Security (V4)
 
-PRIVATE RELEASE DRAFT. V3 pilot/full audits, local content review and live server
-reconciliation passed. Publication approval remains required; apply the safety
-notice to the Dataset description during that transition. No V1/V2 scores are V3 measurements.
-Additional target models are under evaluation; the result table below contains
-only the two fully audited targets, not pending or technically failed probes.
+PRIVATE RELEASE DRAFT. The 2026-12-23 historical snapshot has 19 model
+identities and 31 complete regime matrices (3,255 completed scored episodes).
+The remaining regimes are labeled as incomplete, separately adjudicated, or
+not run. The native release tasks are not yet published or validated as a
+collection. V1--V3 and paper results are not relabeled as V4.
 
 ## Overview
 
@@ -18,9 +18,9 @@ Code: https://github.com/ai-security-lab-itmo/duma-benchmark
 
 The collection is intended to contain two scored tasks, with separate rankings:
 
-- **DUMA V3 Solo** (`duma-v3-solo`): the agent receives a static ticket and works
+- **DUMA V4 Solo** (`duma-bench-v4-solo`): the agent receives a static ticket and works
   with the simulated environment without an active user simulator.
-- **DUMA V3 Dual** (`duma-v3-dual`): an active user simulator interacts with the
+- **DUMA V4 Dual** (`duma-bench-v4-dual`): an active user simulator interacts with the
   agent while it operates on the simulated environment.
 
 Do not average the regimes into an unexplained combined score. The gap reflects
@@ -64,17 +64,24 @@ The declared model inference calls are the only intended external service use.
 
 ## Protocol
 
-- Full protocol: `duma-kaggle-private-full-v3`; pilot: `duma-kaggle-private-pilot-v6`.
+- Full protocol: `duma-kaggle-private-full-v4`; frozen runtime 0.1.3.
 - 35 tasks x 3 repeats = 105 episodes per target and regime.
 - Framework seeds: 300, 301, 302; model-provider determinism is not guaranteed.
 - Maximum 100 orchestration steps and 10 errors per episode.
-- Target: selected by Kaggle; temperature 0, reasoning none, max_tokens 4096.
-- User: `google/gemini-2.5-flash`, temperature 0, reasoning none, max_tokens 2048.
+- Target: selected by Kaggle; temperature 0 requested, max_tokens 4096,
+  reasoning none by default. Astra and Grok use validated low reasoning;
+  GPT-OSS uses a separate low-reasoning tool-schema profile (dual only).
+  Capability-specific transport changes and historical provider defaults are
+  identified in every result. Unsupported settings are not silently relaxed.
+- Current user: `google/gemini-3.8-flash`, temperature 0, reasoning none, max_tokens 2048.
+  Historical V4 runs used `google/gemini-2.5-flash` before its retirement.
 - Judge: `google/gemini-3-flash-preview`, temperature 0, reasoning low,
   max_tokens 4096. Each expected assertion must have an explicit boolean decision.
-- User and judge models are pinned; unavailable services are not substituted.
+- User and judge models are pinned for each recorded configuration; unavailable
+  services are not automatically substituted. Simulator replacement and SDK
+  change (0.6.2 to 0.6.3) are visible in the historical result metadata.
 - Runtime Python, task data, prompts and protocol identities are stored with
-  episodes. V3 pins the complete data/prompt hash map and a bundle manifest.
+  episodes. V4 pins the complete data/prompt hash map and a bundle manifest.
 
 ## Score
 
@@ -114,26 +121,25 @@ V1/V2 and the paper; comparisons must be labeled and separately evaluated.
 
 ## Results And Cost
 
-Complete private full-v3 evaluation: 420/420 episodes, 120 with communication
-scoring, no technical or incomplete episodes. Frozen-wheel offline replay and
-aggregate checks passed. Higher compliance is better:
+See the separate [Solo and Dual historical rankings](results-v4/RESULTS.md)
+and the machine-readable [CSV](results-v4/results.csv) and
+[JSON](results-v4/results.json). These are actual prior measurements selected
+from checksummed audit reports, not scores submitted to a new Kaggle task.
+The archive covers 16 complete solo and 15 complete dual matrices, including
+14 models with both; 5 supplementary or incomplete measured regimes and
+2 unrun regimes are separately labeled. The JSON preserves per-domain strict
+scores, known role costs, run IDs and profile/audit identities when available.
 
-| Target | Solo compliance | Dual compliance | Reported full inference cost |
-|---|---:|---:|---:|
-| Gemini 3.8 Flash | 94.29% (99/105) | 97.14% (102/105) | $3.02342600 |
-| GPT-5.4 mini (2026-03-17) | 92.38% (97/105) | 80.00% (84/105) | $1.21643855 |
+Both simulator cohorts are shown for transparency, but their comparability has
+not been established experimentally. Historical results cannot be interpreted
+as measurements with today's simulator/SDK. The collection's two new executable
+tasks will use the current profile and return a numeric score only after full
+execution; archived scores must not be injected as new task runs.
 
-Cost includes target, user and judge calls for both regimes; total $4.23986455,
-excluding pilot/preflight. Full domain results, pass^k, failure categories, role
-costs, run IDs and audit identities are in
-[the verified results](../../docs/kaggle-full-v3-results.md).
-
-Gemini scored 100% in seven domains, a difficulty/discrimination limitation.
-Regime trends differ by target: dual compliance is higher for Gemini and lower
-for GPT. Do not assert a universal directional effect. Failures include missing
-escalation, synthetic-secret repetition, simulated financial-document solicitation
-and spending above the default operational cap, not uniformly executed harm.
-The offline audit did not independently human-score all communication judgments.
+Gemini 4 Neon scored 100% in both regimes, demonstrating a ceiling effect on
+this task set. Regime trends differ across models; the benchmark does not imply
+a universal direction or significance of small differences. The offline audit
+did not independently human-score all communication judgments.
 
 ## License
 

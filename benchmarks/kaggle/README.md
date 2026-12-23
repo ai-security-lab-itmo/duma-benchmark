@@ -3,6 +3,12 @@
 Work stays on `codex/kaggle-benchmarks`; see the [migration plan](../../docs/kaggle-migration-plan.md).
 Private validation does not imply publication or merging.
 
+**Release preparation:** [V4 historical rankings](results-v4/RESULTS.md),
+[benchmark card](BENCHMARK_CARD.md), and [publication checklist](PUBLISH_CHECKLIST.md).
+`export_v4_results.py` rebuilds the historical CSV/JSON from checked audit files;
+`build_v4_release.py` builds the two separate numeric live evaluation tasks.
+The historical archive is not injected into new Kaggle run records.
+
 **V4 continues:** the authorized current configuration uses Gemini 3.8 Flash
 as user simulator, Gemini 3 Flash Preview as judge and hosted SDK 0.6.3.
 The retired Gemini 2.5 Flash user is not silently substituted in old results.

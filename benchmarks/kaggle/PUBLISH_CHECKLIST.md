@@ -1,4 +1,57 @@
-# V3 Publication Checklist (Public Transition Not Executed)
+# V4 Publication Checklist (Private Preparation)
+
+## Active V4 gates (2026-12-23)
+
+- [x] Frozen hardened runtime and task assets, 35 tasks x 3 repeats per regime.
+- [x] Historical V4 snapshot: 19 models, 38 model/regime rows, 31 strict
+  complete matrices, 5 supplementary/incomplete measured rows, 2 not run.
+- [x] Preserve audit hashes, run IDs, actual simulator, reasoning, SDK,
+  completion coverage and distinct evidence types; no imputed scores.
+- [x] Current V4 benchmark card, explicit paper link, scoring and safety notice.
+- [x] Two local release task sources with numeric results and bounded costs.
+- [x] Private historical-results Dataset v1 and runtime Dataset v3 verified;
+  all 6 archive files and all 39 runtime files match the local frozen bytes.
+- [ ] Private task creation and successful actual hosted validation of both;
+  automatic task validation uses model quota, so check available budget first.
+- [ ] Create one private collection, attach these two scored tasks and confirm
+  distinct Solo/Dual columns. Verify what the native leaderboard displays.
+- [ ] Historical archive available on the collection page, separately from
+  native task scores. No supported score-import operation was found in the
+  installed CLI/SDK; do not generate fake task runs to move scores.
+- [ ] Exact version, attachment, source notebook and privacy reconciliation
+  for the two final tasks and frozen runtime Dataset; review exports for
+  credentials, private paths, unexpected assets, and active notebook content.
+- [ ] Obtain explicit publication approval before changing any visibility.
+
+### Collection draft
+
+Title: DUMA-Bench: Interactive Agent Security. Suggested slug: `duma-bench`
+(verify availability in web UI). Tasks: `duma-bench-v4-solo`,
+`duma-bench-v4-dual`. Both are real evaluations and return mean compliance as
+a float, never historical constants. The collection description carries the
+preprint and historical tables; native scores are produced by actual task
+executions. If Kaggle requires fresh evaluations, run incrementally after
+verifying availability and free quota. Retain the historical measurements and
+label simulator cohorts. Do not attach diagnostic or partial tasks as
+equivalent full-regime scores.
+
+Historical snapshot: `ivanblch/duma-bench-v4-historical-results/1` (private).
+Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
+Use the current V4 protocol, explicit model-specific transport and
+`BENCHMARK_CARD.md`, `results-v4/RESULTS.md`, `results-v4/results.csv` and
+`results-v4/results.json`. Older V3 task IDs below are historical, not the
+current publication targets.
+
+### V4 public transition (not yet executed)
+
+1. Freeze exact Dataset/task/backing-notebook versions and the release result archive.
+2. Retain MIT terms, LICENSE, NOTICE, fictional CRM attestation and scenario-address warning.
+3. After approval, make only the reviewed release assets and full Solo/Dual tasks public.
+4. Publish the collection with two regime columns, historical results link,
+   paper link and explicit metric/settings description.
+5. Test all links, assets and ranked results unauthenticated; record URLs and hashes.
+
+## Historical V3 gates
 
 Keep this stage private until explicitly approving the final publication action.
 Readiness is not a security score. Never publish an incomplete matrix or present
