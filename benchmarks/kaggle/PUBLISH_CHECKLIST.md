@@ -11,6 +11,9 @@
 - [x] Two local release task sources with numeric results and bounded costs.
 - [x] Private historical-results Dataset v1 and runtime Dataset v3 verified;
   all 6 archive files and all 39 runtime files match the local frozen bytes.
+- [x] Solo task v1 created privately; default Gemini 3.8 Flash validation
+  run 10400367 was RUNNING at the latest status check. Dual source is local,
+  awaiting sufficient free quota for automatic validation.
 - [ ] Private task creation and successful actual hosted validation of both;
   automatic task validation uses model quota, so check available budget first.
 - [ ] Create one private collection, attach these two scored tasks and confirm
@@ -37,6 +40,11 @@ equivalent full-regime scores.
 
 Historical snapshot: `ivanblch/duma-bench-v4-historical-results/1` (private).
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
+Collection metadata draft: `COLLECTION_DRAFT.md`. Collection creation requires
+an authenticated Kaggle web session; the in-app browser showed Login/Sign Up.
+The installed public CLI/SDK exposes task creation and leaderboard reads, but no
+collection-creation or old-run reassignment method; the collection is not yet
+created. No public visibility change was made.
 Use the current V4 protocol, explicit model-specific transport and
 `BENCHMARK_CARD.md`, `results-v4/RESULTS.md`, `results-v4/results.csv` and
 `results-v4/results.json`. Older V3 task IDs below are historical, not the
