@@ -2,9 +2,9 @@
 
 Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-bench
 (v1). The description and separate historical Solo/Dual tables are saved and
-rendered. Solo is attached with its validated Gemini 3.8 Flash native score
-(0.94 displayed). Dual v1 is created and awaiting completion of validation
-run 10405909 before attachment.
+rendered. Both v1 tasks are attached with independently audited Gemini 3.8
+Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
+The collection UI confirms two tasks, one model, and Private visibility.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.

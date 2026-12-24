@@ -14,20 +14,19 @@
 - [x] Solo task v1 created privately; default Gemini 3.8 Flash validation
   run 10400367 completed and passed the independent full-regime audit.
 - [x] Dual task v1 created privately after quota refill; automatic Gemini 3.8
-  Flash validation run 10405909 is RUNNING.
-- [ ] Private task creation and successful actual hosted validation of both;
-  automatic task validation uses model quota, so check available budget first.
+  Flash validation run 10405909 completed and passed the independent full-regime audit.
+- [x] Private task creation and successful actual hosted validation of both.
 - [x] Created one private collection `ivanblch/duma-bench`, version 1,
   confirmed Private in Safari. Description, preprint and archive links saved.
 - [x] Attach Solo to the private collection and import its actual native
   validation score (0.94 displayed). Verified the leaderboard in Safari.
-- [ ] Attach Dual and confirm both distinct native Solo/Dual columns once
-  its validation completes. The task picker did not yet find the running task.
+- [x] Attach Dual to the private collection. Verified both distinct native
+  task scores in Safari: Solo 94.3%, Dual 96.2%, Gemini 3.8 Flash.
 - [x] Historical archive linked on the collection page and historical Solo
   (16 strict rows) and Dual (15 strict rows) tables rendered as separate
   sections, with all supplementary/unscored models identified. The collection
   UI supports importing existing results of the selected task (verified for
-  Solo), not reassignment of runs from historical task IDs. Do not generate
+  both Solo and Dual), not reassignment of runs from historical task IDs. Do not generate
   fake task runs to move scores.
 - [ ] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
@@ -54,12 +53,12 @@ Safari session was used to create the collection and verify rendered results.
 The installed public CLI/SDK exposes task creation and leaderboard reads, but no
 old-run reassignment method. No public visibility change was made.
 
-Rechecked on 2026-12-24 after the daily quota refilled to USD 10. Solo
-validation completed; Dual v1 was pushed with the same frozen runtime Dataset
-and its automatic validation (10405909) is running without a reported error.
-Both tasks and backing notebooks are confirmed private. Latest observed free
-quota: USD 9.9156385 daily and USD 75.462025475 monthly. The collection remains
-private, with Solo attached and its actual Gemini validation result imported.
+Rechecked on 2026-12-24 after both validations completed. Both tasks and
+backing notebooks are confirmed private. Latest observed free quota:
+USD 8.310999925 daily and USD 73.8573869 monthly. The collection remains
+Private v1, with both tasks attached and their actual Gemini validation
+results displayed. The leaderboard shows two tasks, one model, and a
+rounded combined score of 0.95.
 
 Solo validation 10400367: all 105 episodes completed, 30 communication-scored
 rows, 99 policy-compliant episodes (score 0.9428571428571428), and Pass^1,
@@ -71,6 +70,17 @@ independent ENV replay, stored judge decisions and aggregate consistency,
 normalization), and agreement with the native Kaggle numeric result. This is
 not a human audit of judge semantics. Audit SHA-256:
 `9e071c4d40e8cfac54d988d9d27a03a1cc696e35a6167c38a25332c22e6b26c7`.
+
+Dual validation 10405909: all 105 episodes completed, 30 communication-scored
+rows, 101 compliant episodes (score 0.9619047619047618); Pass^1 =
+0.9619047619047618, Pass^2 = 0.9333333333333332, Pass^3 = 0.9142857142857143.
+All four policy failures were in `collab`. Recorded cost: USD 1.689000075
+(target 1.311222825, user 0.33989475, judge 0.0378825). The same offline
+checks passed, including 762 checksummed target calls (reasoning=none,
+max_tokens=4096, no request normalization) and agreement with the native
+Kaggle numeric result. Audit SHA-256:
+`82853d704ff03cf5f95a21f29799507d8ca06ebc237027530809dfe18997b8b5`.
+
 Generated Solo source SHA-256:
 `1ade309534596cbba2a5bd7bb0769a373fc16725e8574c2d55e598aab15dfc97`.
 Generated Dual source SHA-256:
