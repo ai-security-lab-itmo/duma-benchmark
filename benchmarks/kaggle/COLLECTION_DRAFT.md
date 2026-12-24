@@ -27,6 +27,15 @@ reasoning differences are recorded; unsupported requests fail explicitly.
 
 ## Historical results (2026-12-23)
 
+[Historical leaderboard collection](https://www.kaggle.com/benchmarks/ivanblch/duma-bench-v4-historical-results)
+is a separate private v1 collection of the original `duma-v4-solo/1` and
+`duma-v4-dual/1` tasks. It displays 21 authentic numeric scores (12 Solo,
+9 Dual) across 12 models, imported without new inference. All numeric cells
+match the audited archive; three missing Dual scores remain nonnumeric.
+The other ten strict scores are documented in the historical collection
+description rather than injected into native cells. The historical collection
+and its tasks have not been published.
+
 [Historical results archive](https://www.kaggle.com/datasets/ivanblch/duma-bench-v4-historical-results)
 contains the separately ranked Solo and Dual results for 19 models, Pass^1,
 Pass^2 and Pass^3, coverage, audit hashes and run IDs. This archive is not the

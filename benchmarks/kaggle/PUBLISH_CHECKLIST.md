@@ -28,6 +28,11 @@
   UI supports importing existing results of the selected task (verified for
   both Solo and Dual), not reassignment of runs from historical task IDs. Do not generate
   fake task runs to move scores.
+- [x] Separate private historical collection `ivanblch/duma-bench-v4-historical-results`
+  v1 created with original `duma-v4-solo/1` and `duma-v4-dual/1` tasks.
+  Imported all 21 matching existing numeric results (12 Solo, 9 Dual, 12 models).
+  The remaining 10 strict archived scores are listed separately in the
+  description, with a link to the complete 19-model Dataset. No inference runs.
 - [ ] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
   credentials, private paths, unexpected assets, and active notebook content.
@@ -47,6 +52,14 @@ label simulator cohorts. Do not attach diagnostic or partial tasks as
 equivalent full-regime scores.
 
 Historical snapshot: `ivanblch/duma-bench-v4-historical-results/1` (private).
+Historical collection: https://www.kaggle.com/benchmarks/ivanblch/duma-bench-v4-historical-results
+(private v1; distinct from the Dataset and the current evaluation collection).
+The original tasks and their backing notebooks remain private. All 21 native
+numeric cells were reconciled against the archived strict Pass^1 values through
+the leaderboard API; the three missing Dual cells represent nonnumeric source
+failures, not zero scores. The current collection remains two tasks, one model.
+The quota before/after the import was unchanged (USD 8.310999925 daily,
+USD 73.8573869 monthly).
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
 Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
 Safari session was used to create the collection and verify rendered results.
