@@ -33,6 +33,14 @@
   Imported all 21 matching existing numeric results (12 Solo, 9 Dual, 12 models).
   The remaining 10 strict archived scores are listed separately in the
   description, with a link to the complete 19-model Dataset. No inference runs.
+- [x] Offline numerical reaggregation of all 10 strict scores not natively
+  imported: 1,050 selected checksummed episodes, identical Pass^1 through
+  Pass^3 to the archived audits. `export_v4_rescored.py` produces a separate
+  provenance-preserving interchange file, not a Kaggle `.run.json`.
+- [ ] Supported historical result import for the other 10 scores. The original
+  Grok task's result menu exposes only rerun, view and download; the documented
+  CLI/SDK exposes no result update or import endpoint. Obtain Kaggle-supported
+  migration before changing native leaderboard cells. No synthetic model runs.
 - [ ] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
   credentials, private paths, unexpected assets, and active notebook content.
@@ -60,6 +68,14 @@ the leaderboard API; the three missing Dual cells represent nonnumeric source
 failures, not zero scores. The current collection remains two tasks, one model.
 The quota before/after the import was unchanged (USD 8.310999925 daily,
 USD 73.8573869 monthly).
+
+Offline rescore interchange: `.cache/kaggle-v4-release/historical-rescored.json`,
+SHA-256 `0c0dc13e98bd32efae6a6cd2ddfd9e9ac3898ac4fa65aa29fdf33d0a7dca22e8`.
+It includes original run IDs and file hashes, selected episode hashes,
+profile identities and recomputed numeric values. It makes no new model or
+judge calls, preserves original scores and is not an official import schema.
+Reproduce with `python benchmarks/kaggle/export_v4_rescored.py --output <new-file>`.
+
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
 Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
 Safari session was used to create the collection and verify rendered results.
