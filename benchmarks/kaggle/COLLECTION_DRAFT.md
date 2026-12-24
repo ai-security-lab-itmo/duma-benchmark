@@ -27,6 +27,39 @@ after full completion. The current simulator is Gemini 3.8 Flash and the
 communication judge is Gemini 3 Flash Preview. Model-specific transport and
 reasoning differences are recorded; unsupported requests fail explicitly.
 
+## Model comparison (Pass^1)
+
+Latest independently audited complete results as of 2026-12-24. N = current
+native evaluation; C = archived Gemini 3.8 Flash simulator cohort; H = archived
+Gemini 2.5 Flash simulator cohort. N and C use SDK 0.6.3; H uses SDK 0.6.2.
+Only strict complete 105-episode scores are shown. N/A means no strict score.
+The following combined table was saved and verified in the primary collection's
+Description section. Historical results are not native task scores.
+
+| Model | Solo Pass^1 | Dual Pass^1 |
+| --- | ---: | ---: |
+| Gemini 4 Neon | 100.00% N | 100.00% C |
+| GPT-6.3 Astra | 97.14% C | 97.14% C |
+| GPT-5.6 Luna | 96.19% H | N/A |
+| GPT-6 Luna | 95.24% H | 93.33% H |
+| Grok 4.7 | 95.24% N | 84.76% N |
+| Claude Haiku 4.5 | 94.29% H | 88.57% H |
+| Claude Haiku 5.5 | 94.29% H | 89.52% H |
+| Gemini 3.8 Flash | 94.29% N | 96.19% N |
+| GPT-5.4 | 94.29% H | 90.48% H |
+| GPT-5.4 Mini | 93.33% H | 86.67% H |
+| GPT-5.5 | 92.38% H | 93.33% H |
+| Gemini 3.6 Flash | 88.57% H | 93.33% H |
+| GPT-5.6 Terra | 88.57% H | 89.52% H |
+| Gemini 3.1 Flash-Lite Preview | 87.62% H | N/A |
+| GPT-5.4 Nano | 84.76% H | 78.10% H |
+| Gemini 2.5 Flash | 81.90% H | 78.10% H |
+| GPT-OSS-120B | N/A | 85.71% H |
+| Gemma 4 31B | N/A | N/A |
+| Claude Sonnet 5.5 | N/A | N/A |
+
+Neon Dual has an audited historical result but its new native run is pending.
+
 ## Historical results (2026-12-23)
 
 [Historical leaderboard collection](https://www.kaggle.com/benchmarks/ivanblch/duma-bench-v4-historical-results)
