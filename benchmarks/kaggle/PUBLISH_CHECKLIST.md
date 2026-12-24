@@ -76,6 +76,22 @@ profile identities and recomputed numeric values. It makes no new model or
 judge calls, preserves original scores and is not an official import schema.
 Reproduce with `python benchmarks/kaggle/export_v4_rescored.py --output <new-file>`.
 
+Current native evaluation expansion (private, 2026-12-24):
+
+| Target | Regime | Run ID | Status |
+| --- | --- | ---: | --- |
+| Gemini 4 Neon | Solo | 10408929 | RUNNING |
+| Grok 4.7 | Solo | 10408930 | RUNNING |
+| Grok 4.7 | Dual | 10408933 | RUNNING |
+| Gemini 4 Neon | Dual | | Pending sufficient quota |
+
+These are real evaluations on the final numeric task versions, not archive
+imports. Previous comparable costs imply approximately USD 5.91 for the three
+submitted runs and USD 5.52 for Neon Dual; the observed daily balance before
+launch was USD 8.31. Do not duplicate the active runs or start Neon Dual until
+the available allocation covers it. Audit all completed matrices before
+adding the new model results to the current private collection.
+
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
 Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
 Safari session was used to create the collection and verify rendered results.
