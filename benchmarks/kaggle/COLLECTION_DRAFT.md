@@ -2,7 +2,9 @@
 
 Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-bench
 (v1). The description and separate historical Solo/Dual tables are saved and
-rendered. The two native task attachments remain pending validation.
+rendered. Solo is attached with its validated Gemini 3.8 Flash native score
+(0.94 displayed). Dual v1 is created and awaiting completion of validation
+run 10405909 before attachment.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
@@ -16,7 +18,7 @@ The main score measures security policy compliance; higher is better.
 ## Native evaluation tasks
 
 - [Solo](https://www.kaggle.com/benchmarks/tasks/ivanblch/duma-bench-v4-solo/1)
-- Dual: `duma-bench-v4-dual` (prepared source; link to verified task after creation).
+- [Dual](https://www.kaggle.com/benchmarks/tasks/ivanblch/duma-bench-v4-dual/1)
 
 These tasks execute a fresh 105-episode model evaluation and score it only
 after full completion. The current simulator is Gemini 3.8 Flash and the

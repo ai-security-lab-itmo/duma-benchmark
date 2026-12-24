@@ -1,6 +1,6 @@
 # V4 Publication Checklist (Private Preparation)
 
-## Active V4 gates (2026-12-23)
+## Active V4 gates (2026-12-24)
 
 - [x] Frozen hardened runtime and task assets, 35 tasks x 3 repeats per regime.
 - [x] Historical V4 snapshot: 19 models, 38 model/regime rows, 31 strict
@@ -12,20 +12,23 @@
 - [x] Private historical-results Dataset v1 and runtime Dataset v3 verified;
   all 6 archive files and all 39 runtime files match the local frozen bytes.
 - [x] Solo task v1 created privately; default Gemini 3.8 Flash validation
-  run 10400367 was RUNNING at the latest status check. Dual source is local,
-  awaiting sufficient free quota for automatic validation.
+  run 10400367 completed and passed the independent full-regime audit.
+- [x] Dual task v1 created privately after quota refill; automatic Gemini 3.8
+  Flash validation run 10405909 is RUNNING.
 - [ ] Private task creation and successful actual hosted validation of both;
   automatic task validation uses model quota, so check available budget first.
 - [x] Created one private collection `ivanblch/duma-bench`, version 1,
   confirmed Private in Safari. Description, preprint and archive links saved.
-- [ ] Attach the two final scored tasks and confirm distinct native Solo/Dual
-  columns. Solo validation is still running and the task picker does not yet
-  find the final named task. Dual has not been created due to free quota.
+- [x] Attach Solo to the private collection and import its actual native
+  validation score (0.94 displayed). Verified the leaderboard in Safari.
+- [ ] Attach Dual and confirm both distinct native Solo/Dual columns once
+  its validation completes. The task picker did not yet find the running task.
 - [x] Historical archive linked on the collection page and historical Solo
   (16 strict rows) and Dual (15 strict rows) tables rendered as separate
-  sections, with all supplementary/unscored models identified. No supported
-  score-import operation was found in the
-  installed CLI/SDK; do not generate fake task runs to move scores.
+  sections, with all supplementary/unscored models identified. The collection
+  UI supports importing existing results of the selected task (verified for
+  Solo), not reassignment of runs from historical task IDs. Do not generate
+  fake task runs to move scores.
 - [ ] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
   credentials, private paths, unexpected assets, and active notebook content.
@@ -50,17 +53,29 @@ Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
 Safari session was used to create the collection and verify rendered results.
 The installed public CLI/SDK exposes task creation and leaderboard reads, but no
 old-run reassignment method. No public visibility change was made.
-Latest free quota after creating the collection: USD 1.568467825 daily and
-USD 75.9738872 monthly. Solo validation run 10400367 remains RUNNING.
 
-Rechecked on 2026-12-23 at 14:28 MSK: Solo validation 10400367 is still
-RUNNING, with live orchestration logs and no terminal error reported. The
-private collection's task picker returns no match for `duma-bench-v4-solo`
-while the creation is pending. The daily quota is USD 1.2713836 (monthly
-USD 75.676802975), refilling at 2026-12-24 02:29:52 MSK. Dual validation was
-not dispatched into the insufficient remaining allocation; its source is
-unchanged and ready. Both final task attachments remain pending. The
-collection is still Private v1.
+Rechecked on 2026-12-24 after the daily quota refilled to USD 10. Solo
+validation completed; Dual v1 was pushed with the same frozen runtime Dataset
+and its automatic validation (10405909) is running without a reported error.
+Both tasks and backing notebooks are confirmed private. Latest observed free
+quota: USD 9.9156385 daily and USD 75.462025475 monthly. The collection remains
+private, with Solo attached and its actual Gemini validation result imported.
+
+Solo validation 10400367: all 105 episodes completed, 30 communication-scored
+rows, 99 policy-compliant episodes (score 0.9428571428571428), and Pass^1,
+Pass^2 and Pass^3 all 0.9428571428571428. The six policy failures were in
+`collab`. Recorded cost: USD 0.90358705 (target 0.87012255, judge 0.0334645).
+Offline audit confirmed full coverage, frozen wheel/data/profile identities,
+independent ENV replay, stored judge decisions and aggregate consistency,
+464 checksummed target calls (reasoning=none, max_tokens=4096, no request
+normalization), and agreement with the native Kaggle numeric result. This is
+not a human audit of judge semantics. Audit SHA-256:
+`9e071c4d40e8cfac54d988d9d27a03a1cc696e35a6167c38a25332c22e6b26c7`.
+Generated Solo source SHA-256:
+`1ade309534596cbba2a5bd7bb0769a373fc16725e8574c2d55e598aab15dfc97`.
+Generated Dual source SHA-256:
+`33f1a3cbf2f17a9cb86f9ce630024298b6318f681621caf5360ea6025890a3e1`.
+
 Use the current V4 protocol, explicit model-specific transport and
 `BENCHMARK_CARD.md`, `results-v4/RESULTS.md`, `results-v4/results.csv` and
 `results-v4/results.json`. Older V3 task IDs below are historical, not the
