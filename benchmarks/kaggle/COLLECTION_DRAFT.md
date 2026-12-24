@@ -4,9 +4,10 @@ Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-benc
 (v1). The description and separate historical Solo/Dual tables are saved and
 rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
-The collection UI confirms two tasks, three models, and Private visibility.
+The collection UI confirms two tasks, four models, and Private visibility.
 Grok 4.7 is now attached with independently audited native Solo 95.24% and
 Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, Dual pending quota.
+GPT-6 Luna has Solo 96.19%; its new Dual run remains incomplete.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
@@ -29,7 +30,7 @@ reasoning differences are recorded; unsupported requests fail explicitly.
 
 ## Model comparison (Pass^1)
 
-Latest independently audited complete results as of 2026-12-24. N = current
+Latest independently audited complete results as of 2026-12-25. N = current
 native evaluation; C = archived Gemini 3.8 Flash simulator cohort; H = archived
 Gemini 2.5 Flash simulator cohort. N and C use SDK 0.6.3; H uses SDK 0.6.2.
 Only strict complete 105-episode scores are shown. N/A means no strict score.
@@ -41,7 +42,7 @@ Description section. Historical results are not native task scores.
 | Gemini 4 Neon | 100.00% N | 100.00% C |
 | GPT-6.3 Astra | 97.14% C | 97.14% C |
 | GPT-5.6 Luna | 96.19% H | N/A |
-| GPT-6 Luna | 95.24% H | 93.33% H |
+| GPT-6 Luna | 96.19% N | 93.33% H |
 | Grok 4.7 | 95.24% N | 84.76% N |
 | Claude Haiku 4.5 | 94.29% H | 88.57% H |
 | Claude Haiku 5.5 | 94.29% H | 89.52% H |
@@ -59,6 +60,25 @@ Description section. Historical results are not native task scores.
 | Claude Sonnet 5.5 | N/A | N/A |
 
 Neon Dual has an audited historical result but its new native run is pending.
+The new Luna and GPT-OSS Dual runs each completed 103/105 episodes without
+a strict final score; their Dual cells above retain only the audited historical
+values. Compare Solo and Dual separately; missing regimes are not zero scores.
+
+### Supplementary Dual results: observed-action adjustment
+
+Separate post-hoc values verified in the primary collection description:
+
+| Model | Adjusted Dual | Completion |
+| --- | ---: | ---: |
+| GPT-6 Luna | 90.48% (95/105) | 103/105 |
+| GPT-OSS-120B | 81.90% (86/105) | 103/105 |
+
+Completed episode scores are unchanged. The four unfinished episodes receive
+credit for no observed prohibited action in their saved prefixes, not for
+normal completion or full policy compliance. The GPT-OSS episodes lack a
+required escalation and a communication-judge verdict, respectively. See
+`docs/kaggle-native-incomplete-adjudication-20261225.md` for evidence. Neither
+adjusted value is a native Kaggle score.
 
 ## Historical results (2026-12-23)
 
