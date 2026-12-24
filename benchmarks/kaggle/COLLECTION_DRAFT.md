@@ -4,7 +4,9 @@ Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-benc
 (v1). The description and separate historical Solo/Dual tables are saved and
 rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
-The collection UI confirms two tasks, one model, and Private visibility.
+The collection UI confirms two tasks, three models, and Private visibility.
+Grok 4.7 is now attached with independently audited native Solo 95.24% and
+Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, Dual pending quota.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.

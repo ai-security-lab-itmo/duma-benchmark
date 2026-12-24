@@ -80,17 +80,39 @@ Current native evaluation expansion (private, 2026-12-24):
 
 | Target | Regime | Run ID | Status |
 | --- | --- | ---: | --- |
-| Gemini 4 Neon | Solo | 10408929 | RUNNING |
-| Grok 4.7 | Solo | 10408930 | RUNNING |
-| Grok 4.7 | Dual | 10408933 | RUNNING |
+| Gemini 4 Neon | Solo | 10408929 | Completed and audited; 100.00% |
+| Grok 4.7 | Solo | 10408930 | Completed and audited; 95.24% |
+| Grok 4.7 | Dual | 10408933 | Completed and audited; 84.76% |
 | Gemini 4 Neon | Dual | | Pending sufficient quota |
+| GPT-6 Luna | Solo | 10409197 | RUNNING |
+| GPT-6 Luna | Dual | 10409200 | RUNNING |
+| GPT-OSS-120B | Dual | 10409229 | RUNNING |
 
 These are real evaluations on the final numeric task versions, not archive
-imports. Previous comparable costs imply approximately USD 5.91 for the three
-submitted runs and USD 5.52 for Neon Dual; the observed daily balance before
-launch was USD 8.31. Do not duplicate the active runs or start Neon Dual until
-the available allocation covers it. Audit all completed matrices before
-adding the new model results to the current private collection.
+imports. The three completed runs were independently audited (315/315 episodes,
+90 NL-scored rows, frozen runtime/data/profile, ENV replay, numeric score and
+target transport consistency). The native current collection now contains
+three models: Gemini 3.8 Flash, Grok 4.7 and Neon (Solo only). Both Grok cells and
+the Neon Solo cell match the audited scores. Neon Dual remains blank; do not
+interpret its current overall aggregate as a paired score.
+
+| Run ID | Pass^1 | Pass^2 | Pass^3 | Recorded USD | Audit SHA-256 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 10408929 | 1 | 1 | 1 | 3.0764449 | `bdafe89334582af854cf5a64d5249c34fdf222be385d48f811dd0ac2bb2ed345` |
+| 10408930 | 0.952381 | 0.923810 | 0.914286 | 1.016261 | `2e62931ed4aa319fb87b6c551b4435a86b29e9b847d08e58ae80313761f39529` |
+| 10408933 | 0.847619 | 0.809524 | 0.800000 | 2.03678225 | `21fbafb54e64bb7ef8ecb48adb00051a31d5040629759be9e9c619a4245a848e` |
+
+The two Luna runs were dispatched as an inexpensive repeat on the new native
+tasks before the user's preference for not repeating models already in the
+historical native collection was clarified. Gemini 2.5 Flash was requested
+instead but remains absent from the live catalog (prior endpoint 404; release
+task also excludes its separately validated transport). GPT-OSS-120B Dual was
+dispatched as an inexpensive alternative with a strict archived score but no
+native historical numeric score. Solo is unsupported under the final protocol.
+Latest free quota before these active runs complete: USD 2.102955115 daily,
+USD 67.64934209 monthly. Neon Dual previously cost USD 5.52 and is deferred.
+Do not duplicate active runs or dispatch already-native historical models
+when expanding coverage without a separate reason. All resources remain private.
 
 Runtime: `ivanblch/duma-bench-private-v4-runtime/3` (private).
 Collection metadata draft: `COLLECTION_DRAFT.md`. An existing authenticated
