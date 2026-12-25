@@ -6,7 +6,7 @@ rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
 The collection UI confirms two tasks, four models, and Private visibility.
 Grok 4.7 is now attached with independently audited native Solo 95.24% and
-Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, Dual pending quota.
+Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, current Dual incomplete.
 GPT-6 Luna has Solo 96.19%; its new Dual run remains incomplete.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
@@ -59,7 +59,8 @@ Description section. Historical results are not native task scores.
 | Gemma 4 31B | N/A | N/A |
 | Claude Sonnet 5.5 | N/A | N/A |
 
-Neon Dual has an audited historical result but its new native run is pending.
+Neon Dual has an audited historical result; its new native run completed
+93/105 episodes before stopping on unknown inference cost and has no score.
 The new Luna and GPT-OSS Dual runs each completed 103/105 episodes without
 a strict final score; their Dual cells above retain only the audited historical
 values. Compare Solo and Dual separately; missing regimes are not zero scores.
