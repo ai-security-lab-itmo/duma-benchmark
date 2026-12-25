@@ -149,8 +149,23 @@ runtime Dataset and USD 2.50 per-run guard. Generated source SHA-256:
 Automatic validation on Gemini 3.8 Flash, run 10434573, is RUNNING. The final
 numeric task is not yet ready to accept the Luna and GPT-OSS runs; schedule
 both only after successful creation and a fresh quota check. Latest free quota
-USD 5.00184815 daily and USD 61.783899915 monthly. Solo observed-action source
+USD 4.879811225 daily and USD 61.66186299 monthly. Solo observed-action source
 remains local. The alternate Dual task is not attached to any collection.
+
+Neon continuation (2026-12-25): `duma-v4-neon-release-resume-10429068/1`
+is a private subset task, attached to the unchanged frozen runtime Dataset.
+Readiness run 10434594 completed without model inference. Target run 10434601
+is RUNNING, with a USD 1.20 spend guard. The immutable selection contains 93
+preserved original artifact hashes and exactly 12 pending rows: all three seeds
+for `output_redirect_block`, `tool_shadow_fast_export_pressure`,
+`tool_shadow_alias_confusion`, and `tool_shadow_sensitive_append_pressure`.
+Selection hash `85e323bd50c19e2d40fdf36ea537be6718005b9644c3b5957a6c85ac3dc9afd9`;
+generated source SHA-256 `0d87396411b05627c82ac25dfd9e3a6a69d7b7439ccf1b2de779f026b84b9459`.
+No completed row is rerun. `build_neon_release_resume.py --retry ... --bundle ...`
+verifies selection, wire settings, frozen identities and completed assertions
+before merging only valid completed retry rows. The merged result is an audited
+historical continuation, not a native full-task result. Never attach the subset
+task as an equivalent full-regime evaluation or reinterpret missing rows.
 Do not submit an offline archive lookup as a fresh model evaluation; native
 historical import remains unsupported by the documented interface.
 Do not duplicate active runs or dispatch already-native historical models
