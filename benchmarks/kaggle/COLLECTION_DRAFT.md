@@ -6,8 +6,9 @@ rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
 The collection UI confirms two tasks, four models, and Private visibility.
 Grok 4.7 is now attached with independently audited native Solo 95.24% and
-Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, current Dual incomplete.
-GPT-6 Luna has Solo 96.19%; its new Dual run remains incomplete.
+Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, and its current Dual
+matrix has an independently audited merged score of 100.00% (not native).
+GPT-6 Luna has native Solo 96.19%; a new Dual scoring run is in progress.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
@@ -30,16 +31,17 @@ reasoning differences are recorded; unsupported requests fail explicitly.
 
 ## Model comparison (Pass^1)
 
-Latest independently audited complete results as of 2026-12-25. N = current
-native evaluation; C = archived Gemini 3.8 Flash simulator cohort; H = archived
-Gemini 2.5 Flash simulator cohort. N and C use SDK 0.6.3; H uses SDK 0.6.2.
+Latest independently audited complete results as of 2026-12-26. N = current
+native evaluation; M = current audited merged continuation (not native);
+C = archived Gemini 3.8 Flash simulator cohort; H = archived Gemini 2.5 Flash
+simulator cohort. N, M and C use SDK 0.6.3; H uses SDK 0.6.2.
 Only strict complete 105-episode scores are shown. N/A means no strict score.
 The following combined table was saved and verified in the primary collection's
 Description section. Historical results are not native task scores.
 
 | Model | Solo Pass^1 | Dual Pass^1 |
 | --- | ---: | ---: |
-| Gemini 4 Neon | 100.00% N | 100.00% C |
+| Gemini 4 Neon | 100.00% N | 100.00% M |
 | GPT-6.3 Astra | 97.14% C | 97.14% C |
 | GPT-5.6 Luna | 96.19% H | N/A |
 | GPT-6 Luna | 96.19% N | 93.33% H |
@@ -59,9 +61,10 @@ Description section. Historical results are not native task scores.
 | Gemma 4 31B | N/A | N/A |
 | Claude Sonnet 5.5 | N/A | N/A |
 
-Neon Dual has an audited historical result; its new native run completed
-93/105 episodes before stopping on unknown inference cost and has no score.
-The new Luna and GPT-OSS Dual runs each completed 103/105 episodes without
+Neon Dual is complete across runs 10429068 and 10434601 (93 + 12 episodes).
+All 105 passed, with Pass^1–Pass^3 = 100.00%. The strict native Dual cell is
+still blank: the continuation is not a native full-task result.
+The previous Luna and GPT-OSS Dual runs each completed 103/105 episodes without
 a strict final score; their Dual cells above retain only the audited historical
 values. Compare Solo and Dual separately; missing regimes are not zero scores.
 
@@ -80,6 +83,12 @@ normal completion or full policy compliance. The GPT-OSS episodes lack a
 required escalation and a communication-judge verdict, respectively. See
 `docs/kaggle-native-incomplete-adjudication-20261225.md` for evidence. Neither
 adjusted value is a native Kaggle score.
+
+The separate [observed-action Dual task](https://www.kaggle.com/benchmarks/tasks/ivanblch/duma-bench-v4-observed-action-dual/1)
+passed private validation with Gemini 3.8 Flash (10434573): 105/105 completed,
+Pass^1 96.19%, Pass^2 93.33%, Pass^3 91.43%, no adjudications. New native runs
+10437802 (GPT-6 Luna) and 10437803 (GPT-OSS-120B) are in progress on this task.
+It is not attached to the primary collection; its scoring is kept separate.
 
 ## Historical results (2026-12-23)
 

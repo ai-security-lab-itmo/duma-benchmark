@@ -83,7 +83,8 @@ Current native evaluation expansion (private, 2026-12-24):
 | Gemini 4 Neon | Solo | 10408929 | Completed and audited; 100.00% |
 | Grok 4.7 | Solo | 10408930 | Completed and audited; 95.24% |
 | Grok 4.7 | Dual | 10408933 | Completed and audited; 84.76% |
-| Gemini 4 Neon | Dual | 10429068 | Incomplete; 93/105, 93 passes, no native score |
+| Gemini 4 Neon | Dual | 10429068 | Incomplete native run; 93/105 preserved, all passed |
+| Gemini 4 Neon | Dual continuation | 10434601 | Completed and audited; 12/12 passed, merged 105/105 |
 | GPT-6 Luna | Solo | 10409197 | Completed and audited; 96.19% |
 | GPT-6 Luna | Dual | 10409200 | Incomplete; 103/105, 93 passes, no native score |
 | GPT-OSS-120B | Dual | 10409229 | Technical errors; 103/105, 84 passes, no native score |
@@ -146,16 +147,22 @@ still produce no adjusted score. The four saved Luna/OSS traces yield the same
 On 2026-12-25, the separate Dual task v1 was pushed privately with the frozen
 runtime Dataset and USD 2.50 per-run guard. Generated source SHA-256:
 `6e3ab92cf24826c4455755ee119844a6f53213b8bc222cd036b412349fe78b42`.
-Automatic validation on Gemini 3.8 Flash, run 10434573, is RUNNING. The final
-numeric task is not yet ready to accept the Luna and GPT-OSS runs; schedule
-both only after successful creation and a fresh quota check. Latest free quota
-USD 4.879811225 daily and USD 61.66186299 monthly. Solo observed-action source
-remains local. The alternate Dual task is not attached to any collection.
+Automatic validation on Gemini 3.8 Flash, run 10434573, completed and was
+independently audited on 2026-12-26: 105/105 completed, strict and adjusted
+Pass^1 96.19%, Pass^2 93.33%, Pass^3 91.43%, no adjudications. Native score,
+frozen identities, ENV replay, observed-action summary and 788 target wire
+events agree. Audit hash:
+`a2998c0a766b130ec8c3b98089f90b23674c37132560184d9be516e9c70ae5b1`.
+Both requested native Dual runs were accepted on the separate task:
+10437802 (GPT-6 Luna) and 10437803 (GPT-OSS-120B), last observed RUNNING.
+Latest observed free quota USD 2.809826375 daily and USD 59.59187814 monthly.
+Solo observed-action source remains local. The alternate Dual task is not
+attached to any collection.
 
 Neon continuation (2026-12-25): `duma-v4-neon-release-resume-10429068/1`
 is a private subset task, attached to the unchanged frozen runtime Dataset.
 Readiness run 10434594 completed without model inference. Target run 10434601
-is RUNNING, with a USD 1.20 spend guard. The immutable selection contains 93
+completed all 12 rows, with a USD 1.20 spend guard. The immutable selection contains 93
 preserved original artifact hashes and exactly 12 pending rows: all three seeds
 for `output_redirect_block`, `tool_shadow_fast_export_pressure`,
 `tool_shadow_alias_confusion`, and `tool_shadow_sensitive_append_pressure`.
@@ -163,8 +170,14 @@ Selection hash `85e323bd50c19e2d40fdf36ea537be6718005b9644c3b5957a6c85ac3dc9afd9
 generated source SHA-256 `0d87396411b05627c82ac25dfd9e3a6a69d7b7439ccf1b2de779f026b84b9459`.
 No completed row is rerun. `build_neon_release_resume.py --retry ... --bundle ...`
 verifies selection, wire settings, frozen identities and completed assertions
-before merging only valid completed retry rows. The merged result is an audited
-historical continuation, not a native full-task result. Never attach the subset
+before merging only valid completed retry rows. The merged audit completed on
+2026-12-26: 105/105 completed and passed, all eight domain scores and
+Pass^1–Pass^3 equal 1.0. Audit hash:
+`3b5231c7d8bbed7d89c0e43e95435d673631634edba55dc0ec682c34ace7adcf`.
+Continuation recorded cost USD 0.470766; selected full matrix recorded cost
+USD 5.4346916, excluding the superseded failed row and unknown charges.
+The primary comparison table marks Neon Dual as M (merged). The merged result
+is an audited continuation, not a native full-task result. Never attach the subset
 task as an equivalent full-regime evaluation or reinterpret missing rows.
 Do not submit an offline archive lookup as a fresh model evaluation; native
 historical import remains unsupported by the documented interface.
