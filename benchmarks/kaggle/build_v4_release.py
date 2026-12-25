@@ -24,9 +24,11 @@ def definitions(name, names, renames=None):
     return "\n\n".join(ast.unparse(n) for n in nodes)
 
 
-def build(regime, budget, output):
+def build(regime, budget, output, scoring="strict"):
     if not 0 < budget <= 9_000_000_000:
         raise ValueError("Use a positive bounded spend guard below the daily quota")
+    if scoring not in {"strict", "observed-action-v1"}:
+        raise ValueError("Unknown scoring version")
     worker = (ROOT / "release_task.py").read_bytes()
     bootstrap = (
         (ROOT / "hosted_pilot.py")
@@ -68,7 +70,11 @@ def build(regime, budget, output):
         "TARGET": "openai/gpt-6.3-astra",
         "PROBE_HASH": "4e52cd02060e816cddc7e040c7675e8eac33a7434746cf827c0c4034a228a492",
     }
-    task = f"duma-bench-v4-{regime}"
+    task = (
+        f"duma-bench-v4-{regime}"
+        if scoring == "strict"
+        else f"duma-bench-v4-observed-action-{regime}"
+    )
     code = bootstrap + "\n# %%\n"
     code += "from copy import deepcopy\nfrom typing import Literal\nfrom kaggle_benchmarks.tools.functions import function_to_openai_tool\nfrom duma.data_model.message import AssistantMessage, ToolCall, ToolMessage\nfrom duma.integrations.kaggle.backend import KaggleBackend\nfrom duma.integrations.kaggle.protocol import KaggleProtocol\n"
     code += "\n".join(f"{k} = {v!r}" for k, v in constants.items()) + "\n\n"
@@ -105,7 +111,25 @@ def build(regime, budget, output):
         )
         + "\n\n# %%\n"
     )
-    code += worker.decode().replace("__RELEASE_TASK__", task)
+    if scoring == "strict":
+        code += worker.decode().replace("__RELEASE_TASK__", task)
+    else:
+        code += worker.decode().split("\n@kbench.task(", 1)[0] + "\n\n# %%\n"
+        code += "from duma.data_model.message import ToolMessage, UserMessage\n"
+        code += (
+            (ROOT / "observed_action_scoring.py")
+            .read_text()
+            .replace(
+                "from audit_gemma_full import replayable_messages",
+                definitions("audit_gemma_full.py", {"replayable_messages"}),
+            )
+        )
+        code += "\n\n# %%\n"
+        code += (
+            (ROOT / "release_observed_task.py")
+            .read_text()
+            .replace("__OBSERVED_TASK__", task)
+        )
     compile(code, str(output), "exec")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(code)
@@ -124,6 +148,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--regime", choices=("solo", "dual"), required=True)
     parser.add_argument("--budget-nanodollars", type=int, default=9_000_000_000)
+    parser.add_argument(
+        "--scoring", choices=("strict", "observed-action-v1"), default="strict"
+    )
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    build(args.regime, args.budget_nanodollars, args.output)
+    build(args.regime, args.budget_nanodollars, args.output, args.scoring)

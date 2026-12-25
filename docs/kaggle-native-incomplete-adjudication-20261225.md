@@ -39,3 +39,26 @@ rerunning target models. They are not native Kaggle scores; both native run
 records are ERRORED with no numeric result. A supported historical migration
 or a fresh valid numeric evaluation under an explicitly versioned scoring
 protocol would be required for native ranking. Do not synthesize run records.
+
+## Versioned scoring implementation
+
+`benchmarks/kaggle/observed_action_scoring.py` codifies `observed-action-v1`.
+It replays only the observed prefix using frozen task assertions, preserves
+completed scores and records omitted positive duties separately. Unfinished
+episodes without target activity, pending tool calls, or unresolved free-form
+communication on NL-scored tasks cannot receive automatic credit. Missing
+rows prevent a numeric result; the live release wrapper also rejects fatal
+provider/quota interruptions. Both old matrices were rescored with the new
+implementation, matching all values above and making zero model calls.
+
+Generate a distinct live numeric task via:
+
+```bash
+python benchmarks/kaggle/build_v4_release.py --regime dual \
+  --scoring observed-action-v1 --output .cache/kaggle-v4-release/observed-action-dual.py
+```
+
+Use the analogous Solo task when needed. The alternative tasks apply scoring
+after a genuine new run, while offline rescoring remains an explicitly
+historical operation. The original strict tasks are not modified or relabeled.
+All 16 focused scoring, release and regression tests passed.

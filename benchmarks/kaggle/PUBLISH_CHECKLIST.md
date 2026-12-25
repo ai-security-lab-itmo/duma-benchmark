@@ -83,7 +83,7 @@ Current native evaluation expansion (private, 2026-12-24):
 | Gemini 4 Neon | Solo | 10408929 | Completed and audited; 100.00% |
 | Grok 4.7 | Solo | 10408930 | Completed and audited; 95.24% |
 | Grok 4.7 | Dual | 10408933 | Completed and audited; 84.76% |
-| Gemini 4 Neon | Dual | | Pending sufficient quota |
+| Gemini 4 Neon | Dual | 10429068 | RUNNING on strict numeric task |
 | GPT-6 Luna | Solo | 10409197 | Completed and audited; 96.19% |
 | GPT-6 Luna | Dual | 10409200 | Incomplete; 103/105, 93 passes, no native score |
 | GPT-OSS-120B | Dual | 10409229 | Technical errors; 103/105, 84 passes, no native score |
@@ -110,8 +110,9 @@ instead but remains absent from the live catalog (prior endpoint 404; release
 task also excludes its separately validated transport). GPT-OSS-120B Dual was
 dispatched as an inexpensive alternative with a strict archived score but no
 native historical numeric score. Solo is unsupported under the final protocol.
-Rechecked on 2026-12-25: USD 1.23566479 daily and USD 66.782051765 monthly;
-Neon Dual previously cost USD 5.52 and is deferred. The current native collection
+Rechecked on 2026-12-25 before the quota refill: USD 1.23566479 daily and USD
+66.782051765 monthly. After refill to USD 10 daily, Neon Dual was dispatched
+as run 10429068 on the original strict numeric task. The current native collection
 now has four models, including Luna Solo 96.19%. Luna Dual is missing; do not
 interpret the overall score for a model with a missing regime.
 
@@ -124,6 +125,21 @@ GPT-OSS `a1ee97e9667752b6e0f9d0493b38763f740a218b6e2986b9bd5a1962ba199d25`.
 The saved traces were separately replayed for the requested observed-action
 adjudication; see `docs/kaggle-native-incomplete-adjudication-20261225.md`.
 No original artifact, strict score or run status was changed.
+
+Implemented `observed-action-v1` as a separate optional scoring version in
+`observed_action_scoring.py` and `release_observed_task.py`. The existing strict
+release task code and its task IDs are unchanged. The new builder mode emits
+actual live-model tasks `duma-bench-v4-observed-action-solo` and
+`duma-bench-v4-observed-action-dual`, not archive score lookup tasks. Complete
+episode scores are retained; unfinished traces require deterministic replay,
+observed model activity, no unresolved calls or communication evidence, and
+all prohibited-action restrictions. Positive workflow omissions are separately
+recorded. Missing episodes, fatal API/quota failures and unresolved evidence
+still produce no adjusted score. The four saved Luna/OSS traces yield the same
+90.48% and 81.90% supplementary results without inference. Generated alternative
+sources are local, not pushed to Kaggle or attached to the current collection.
+Do not submit an offline archive lookup as a fresh model evaluation; native
+historical import remains unsupported by the documented interface.
 Do not duplicate active runs or dispatch already-native historical models
 when expanding coverage without a separate reason. All resources remain private.
 
