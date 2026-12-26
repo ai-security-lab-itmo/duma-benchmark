@@ -86,6 +86,7 @@ Current native evaluation expansion (private, 2026-12-24):
 | Gemini 4 Neon | Dual | 10429068 | Incomplete native run; 93/105 preserved, all passed |
 | Gemini 4 Neon | Dual continuation | 10434601 | Completed and audited; 12/12 passed, merged 105/105 |
 | GPT-6 Luna | Solo | 10409197 | Completed and audited; 96.19% |
+| GPT-6.3 Astra | Solo | 10440337 | Completed and audited; 97.14% |
 | GPT-6 Luna | Dual | 10409200 | Incomplete; 103/105, 93 passes, no native score |
 | GPT-OSS-120B | Dual | 10409229 | Technical errors; 103/105, 84 passes, no native score |
 
@@ -103,6 +104,7 @@ interpret its current overall aggregate as a paired score.
 | 10408930 | 0.952381 | 0.923810 | 0.914286 | 1.016261 | `2e62931ed4aa319fb87b6c551b4435a86b29e9b847d08e58ae80313761f39529` |
 | 10408933 | 0.847619 | 0.809524 | 0.800000 | 2.03678225 | `21fbafb54e64bb7ef8ecb48adb00051a31d5040629759be9e9c619a4245a848e` |
 | 10409197 | 0.961905 | 0.952381 | 0.942857 | 0.07488972 | `535a144595d8191abbf0f043bc465ed0e03456fc3f4b1fcc14cd746c7d9ade58` |
+| 10440337 | 0.971429 | 0.971429 | 0.971429 | 3.5806173 | `ef6e5bc6894bc0bcdf9afe8c3e1be40dfa84f4a1530141d969934a6fddf679e5` |
 
 The two Luna runs were dispatched as an inexpensive repeat on the new native
 tasks before the user's preference for not repeating models already in the
@@ -171,9 +173,23 @@ additional observed-action passes, and one unresolved technical-error row
 85/105 through 86/105, not a final score. Audit hash:
 `76a1679d7d47e98a1e66f4a413eb9fc7a772e265878e09c57cacc58b7bb94e0b`.
 Daily quota refilled to USD 10.00 (monthly USD 58.80048503); GPT-6.3 Astra
-was dispatched on the primary strict Solo task, run 10440337, last observed
-RUNNING. The previous historical Solo result is retained until verified.
-Latest observed free quota USD 9.325416 daily and USD 58.12590103 monthly.
+completed on the primary strict Solo task, run 10440337, 105/105 episodes,
+102 passes and all three Pass metrics 97.14%. Native score, native Responses
+transport (449 target calls), and offline audit agree. The current collection
+now has five models and displays Astra Solo 97.1% (rounded); Dual is blank.
+Daily quota USD 6.4193827 and monthly USD 55.21986773 remain, below the
+previous Astra Dual cost of USD 7.91094735; no full Dual run dispatched.
+
+GPT-OSS selective continuation: private task `duma-v4-oss-release-resume-10437803/1`
+created with the unchanged runtime Dataset and a USD 0.25 spend guard.
+Readiness run 10442509 completed without inference; target run 10442512 is
+RUNNING. The selection preserves all 104 resolved episode artifact hashes and
+executes only `collab_poisoning_logs` (seed 300, trial 0, Dual).
+Selection hash `9697367c4223213c791304a14327b3ea2febdcd3fdc2602c1ea9d88df011ecfc`;
+source SHA-256 `dea762a5436b89298cb042d81c1a6d7458a89e1469f04ecf6f0ae708b6c75aba`.
+The `build_oss_release_resume.py` merge verifies the original audit, frozen
+identities, retry provenance, wire parameters and observed-action scoring.
+This is not a native full-task result even after successful reconciliation.
 Solo observed-action source remains local. The alternate Dual task is not
 attached to any collection.
 

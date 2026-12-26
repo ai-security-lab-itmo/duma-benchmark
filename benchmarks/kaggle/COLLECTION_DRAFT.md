@@ -4,12 +4,13 @@ Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-benc
 (v1). The description and separate historical Solo/Dual tables are saved and
 rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
-The collection UI confirms two tasks, four models, and Private visibility.
+The collection UI confirms two tasks, five models, and Private visibility.
 Grok 4.7 is now attached with independently audited native Solo 95.24% and
 Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, and its current Dual
 matrix has an independently audited merged score of 100.00% (not native).
 GPT-6 Luna has native Solo 96.19% and a verified Dual score of 89.52% on the
 separate observed-action task (all episodes completed, no adjustment).
+GPT-6.3 Astra has native Solo 97.14% (run 10440337); Dual remains historical.
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
@@ -44,7 +45,7 @@ Description section. Historical results are not native task scores.
 | Model | Solo Pass^1 | Dual Pass^1 |
 | --- | ---: | ---: |
 | Gemini 4 Neon | 100.00% N | 100.00% M |
-| GPT-6.3 Astra | 97.14% C | 97.14% C |
+| GPT-6.3 Astra | 97.14% N | 97.14% C |
 | GPT-5.6 Luna | 96.19% H | N/A |
 | GPT-6 Luna | 96.19% N | 89.52% V |
 | Grok 4.7 | 95.24% N | 84.76% N |
@@ -68,8 +69,10 @@ All 105 passed, with Pass^1–Pass^3 = 100.00%. The strict native Dual cell is
 still blank: the continuation is not a native full-task result.
 Luna's new Dual result replaces the historical comparison value; its primary
 strict task cell is still blank. GPT-OSS retains its strict historical score
-because the new run has one unresolved episode. Astra Solo run 10440337 is
-in progress. Compare Solo and Dual separately; missing regimes are not zero scores.
+because the new run has one unresolved episode. Astra Solo run 10440337
+completed 105/105 episodes (102 passes; Pass^1 through Pass^3 97.14%),
+and the native leaderboard displays its score. Compare Solo and Dual
+separately; missing regimes are not zero scores.
 
 ### Supplementary Dual results: observed-action adjustment
 
@@ -100,7 +103,9 @@ Luna has 94 passes and 11 policy failures; no incomplete-row adjudications.
 GPT-OSS has 82 completed passes, 19 completed failures, three adjudicated
 passes and one unresolved row (`collab_poisoning_logs`, seed 300). The bounds
 are not a leaderboard score. The earlier post-hoc results above are preserved
-as separate runs. The observed-action task is not attached to the primary
+as separate runs. Continuation run 10442512 executes only the unresolved
+GPT-OSS row, preserving the other 104 adjudicated or completed rows.
+The observed-action task is not attached to the primary
 collection; its native scores are kept separate.
 
 ## Historical results (2026-12-23)
