@@ -153,9 +153,27 @@ Pass^1 96.19%, Pass^2 93.33%, Pass^3 91.43%, no adjudications. Native score,
 frozen identities, ENV replay, observed-action summary and 788 target wire
 events agree. Audit hash:
 `a2998c0a766b130ec8c3b98089f90b23674c37132560184d9be516e9c70ae5b1`.
-Both requested native Dual runs were accepted on the separate task:
-10437802 (GPT-6 Luna) and 10437803 (GPT-OSS-120B), last observed RUNNING.
-Latest observed free quota USD 2.809826375 daily and USD 59.59187814 monthly.
+Both requested native Dual runs reached terminal states and were independently
+audited on 2026-12-26:
+
+| Target | Run ID | Completed | Pass^1 | Pass^2 | Pass^3 | Recorded USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GPT-6 Luna | 10437802 | 105/105 | 89.52% | 87.62% | 85.71% | 0.40138606 |
+| GPT-OSS-120B | 10437803 | 101/105 | 80.95–81.90% bounds only | N/A | N/A | 0.4279635 |
+
+Luna completed with 94 passes, 11 policy failures, no adjudications, and
+matching strict/observed-action/native scores. Its native score belongs to the
+alternate task. Audit hash:
+`f0a26e64be5ac40491d0ed0ab0589fd69e1285a465671fe46d59bbd2d69a5622`.
+GPT-OSS ended ERRORED with 82 completed passes, 19 completed failures, three
+additional observed-action passes, and one unresolved technical-error row
+(`collab_poisoning_logs`, seed 300, no replayable evidence). The above range is
+85/105 through 86/105, not a final score. Audit hash:
+`76a1679d7d47e98a1e66f4a413eb9fc7a772e265878e09c57cacc58b7bb94e0b`.
+Daily quota refilled to USD 10.00 (monthly USD 58.80048503); GPT-6.3 Astra
+was dispatched on the primary strict Solo task, run 10440337, last observed
+RUNNING. The previous historical Solo result is retained until verified.
+Latest observed free quota USD 9.325416 daily and USD 58.12590103 monthly.
 Solo observed-action source remains local. The alternate Dual task is not
 attached to any collection.
 
