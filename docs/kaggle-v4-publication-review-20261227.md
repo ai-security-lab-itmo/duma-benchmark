@@ -66,12 +66,15 @@ metadata and public reader access after transition; do not expose diagnostics.
 - Runtime v3 and aggregate results v2: public, verified via server metadata
   and anonymous downloads (HTTP 200, expected sizes 145,556 and 28,467 bytes).
 - Primary Solo and Dual v1 tasks and their backing notebooks: published and
-  confirmed by the task API. Anonymous task page requests returned HTTP 200;
-  a rendered anonymous leaderboard check will follow the collection release.
+  confirmed by the task API. Anonymous task page requests returned HTTP 200.
 - Original historical tasks, observed-action Dual and both continuation tasks:
   confirmed private and backing notebooks unpublished.
-- Primary collection: still private. The public description is prepared and
-  links to the reviewed public Dataset versions. Kaggle's final confirmation
-  says that collection publication is permanent and applies Apache 2.0 to
-  the collection work. Await explicit acceptance of those additional terms
-  before pressing Make Public. The published Datasets retain MIT terms.
+- Primary collection: [DUMA-Bench: Interactive Agent Security](https://www.kaggle.com/benchmarks/ivanblch/duma-bench),
+  public v1. The owner confirmed the irreversible publication and Apache 2.0
+  collection license. The published Datasets retain their MIT terms.
+- The overall-score setting is `No overall score`, as the former percentage
+  of tasks passed ignored numeric scores. Solo and Dual are displayed separately.
+- Anonymous HTTP request returned 200 with the expected collection title.
+  A fresh private Safari window (sign-in/register links visible) rendered both
+  task rows, five models, all eight native values, and the public runtime v3
+  and results v2 links. No model calls were required for this verification.

@@ -6,6 +6,10 @@ Private validation does not imply publication or merging.
 **V4 release:** [latest audited results](results-v4/LATEST_RESULTS.md),
 [historical rankings](results-v4/RESULTS.md),
 [benchmark card](BENCHMARK_CARD.md), and [publication checklist](PUBLISH_CHECKLIST.md).
+The [public Kaggle collection](https://www.kaggle.com/benchmarks/ivanblch/duma-bench)
+contains independent Solo and Dual native scores; the [public archive v2](https://www.kaggle.com/datasets/ivanblch/duma-bench-v4-historical-results/versions/2)
+includes all 19 models and supplementary measurements. The collection license
+is Apache 2.0; the runtime and result Dataset assets retain their MIT terms.
 `export_v4_results.py` rebuilds the historical CSV/JSON from checked audit files;
 `export_v4_release_results.py` builds the latest selected and recent-run CSV/JSON
 without replacing the historical snapshot or mixing strict and derived scores;

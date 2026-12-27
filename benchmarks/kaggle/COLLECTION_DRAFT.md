@@ -1,10 +1,12 @@
 # DUMA-Bench: Interactive Agent Security
 
-Private collection created: https://www.kaggle.com/benchmarks/ivanblch/duma-bench
-(v1). The description and separate historical Solo/Dual tables are saved and
+Public collection: https://www.kaggle.com/benchmarks/ivanblch/duma-bench
+(v1; Apache 2.0 collection license). The description and separate historical Solo/Dual tables are saved and
 rendered. Both v1 tasks are attached with independently audited Gemini 3.8
 Flash native scores: Solo 94.3% (run 10400367) and Dual 96.2% (run 10405909).
-The collection UI confirms two tasks, five models, and Private visibility.
+The anonymous collection UI confirms two tasks, five models, eight numeric
+results and Public visibility. Overall-score aggregation is disabled; the two
+regimes retain separate scores.
 Grok 4.7 is now attached with independently audited native Solo 95.24% and
 Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, and its current Dual
 matrix has an independently audited merged score of 100.00% (not native).
@@ -127,7 +129,8 @@ contains the separately ranked Solo and Dual results for 19 models, Pass^1,
 Pass^2 and Pass^3, coverage, audit hashes and run IDs. This archive is not the
 native leaderboard. It includes two simulator/SDK cohorts, with strict and
 supplementary outcomes distinguished; do not treat them as one controlled run.
-The archive and native tasks remain private until the approved release.
+The archive (v2) and primary native tasks (v1) are public. The original
+historical collection and its tasks remain private.
 
 ## Data and interpretation
 

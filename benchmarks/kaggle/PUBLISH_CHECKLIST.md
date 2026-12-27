@@ -1,4 +1,4 @@
-# V4 Publication Checklist (Private Preparation)
+# V4 Publication Checklist
 
 ## Active V4 gates (2026-12-24)
 
@@ -49,13 +49,15 @@
 - [x] Archive v2 uploaded privately and all 11 files verified; historical v1 preserved.
 - [x] Publish reviewed runtime v3, results v2, primary Solo/Dual v1 tasks and backing notebooks.
 - [x] Anonymous runtime/archive downloads and HTTP checks for both task pages.
-- [ ] Publish main collection after explicit confirmation of Kaggle's
+- [x] Publish main collection after explicit confirmation of Kaggle's
   irreversible Apache-2.0 collection licensing notice; verify anonymous UI.
+  The collection is public v1. Anonymous Safari verified two tasks, five models,
+  eight native scores and the public archive links. No overall score is used.
 
 ### Collection draft
 
 Title: DUMA-Bench: Interactive Agent Security. Collection URL:
-https://www.kaggle.com/benchmarks/ivanblch/duma-bench (private v1).
+https://www.kaggle.com/benchmarks/ivanblch/duma-bench (public v1).
 Tasks: `duma-bench-v4-solo`,
 `duma-bench-v4-dual`. Both are real evaluations and return mean compliance as
 a float, never historical constants. The collection description carries the
