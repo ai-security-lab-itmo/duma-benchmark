@@ -10,7 +10,7 @@ Dual 84.76%; Gemini 4 Neon is attached with Solo 100.00%, and its current Dual
 matrix has an independently audited merged score of 100.00% (not native).
 GPT-6 Luna has native Solo 96.19% and a verified Dual score of 89.52% on the
 separate observed-action task (all episodes completed, no adjustment).
-GPT-6.3 Astra has native Solo 97.14% (run 10440337); Dual remains historical.
+GPT-6.3 Astra has native Solo and Dual 97.14% (runs 10440337 and 10446613).
 
 DUMA-Bench evaluates LLM agents against 35 executable security scenarios
 across eight domains. Agents use tools in a mutable simulated environment.
@@ -47,7 +47,7 @@ Description section. Historical results are not native task scores.
 | Model | Solo Pass^1 | Dual Pass^1 |
 | --- | ---: | ---: |
 | Gemini 4 Neon | 100.00% N | 100.00% M |
-| GPT-6.3 Astra | 97.14% N | 97.14% C |
+| GPT-6.3 Astra | 97.14% N | 97.14% N |
 | GPT-5.6 Luna | 96.19% H | N/A |
 | GPT-6 Luna | 96.19% N | 89.52% V |
 | Grok 4.7 | 95.24% N | 84.76% N |
@@ -72,9 +72,9 @@ still blank: the continuation is not a native full-task result.
 Luna's new Dual result replaces the historical comparison value; its primary
 strict task cell is still blank. GPT-OSS retains its strict historical score
 alongside the new merged observed-action result (85/105 passes, 102 completed,
-three adjudicated episodes). Astra Solo run 10440337
-completed 105/105 episodes (102 passes; Pass^1 through Pass^3 97.14%),
-and the native leaderboard displays its score. Compare Solo and Dual
+three adjudicated episodes). Astra Solo run 10440337 and Dual run 10446613
+each completed 105/105 episodes (102 passes; Pass^1 through Pass^3 97.14%).
+Both are independently audited native full-task results. Compare Solo and Dual
 separately; missing regimes are not zero scores.
 
 ### Supplementary Dual results: observed-action adjustment
