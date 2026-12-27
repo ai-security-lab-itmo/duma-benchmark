@@ -33,12 +33,14 @@ reasoning differences are recorded; unsupported requests fail explicitly.
 
 ## Model comparison (Pass^1)
 
-Latest independently audited complete results as of 2026-12-26. N = current
+Latest independently audited results as of 2026-12-27. N = current
 native evaluation on the primary task; V = native observed-action-v1 task
 with identical strict score and full completion; M = current audited merged continuation (not native);
 C = archived Gemini 3.8 Flash simulator cohort; H = archived Gemini 2.5 Flash
 simulator cohort. N, V, M and C use SDK 0.6.3; H uses SDK 0.6.2.
-Only strict complete 105-episode scores are shown. N/A means no strict score.
+Only strict complete 105-episode scores enter the main comparison; A denotes
+a separately reported merged observed-action score (not strict or native).
+N/A means no strict score.
 The following combined table was saved and verified in the primary collection's
 Description section. Historical results are not native task scores.
 
@@ -60,7 +62,7 @@ Description section. Historical results are not native task scores.
 | Gemini 3.1 Flash-Lite Preview | 87.62% H | N/A |
 | GPT-5.4 Nano | 84.76% H | 78.10% H |
 | Gemini 2.5 Flash | 81.90% H | 78.10% H |
-| GPT-OSS-120B | N/A | 85.71% H |
+| GPT-OSS-120B | N/A | 85.71% H; 80.95% A |
 | Gemma 4 31B | N/A | N/A |
 | Claude Sonnet 5.5 | N/A | N/A |
 
@@ -69,7 +71,8 @@ All 105 passed, with Pass^1–Pass^3 = 100.00%. The strict native Dual cell is
 still blank: the continuation is not a native full-task result.
 Luna's new Dual result replaces the historical comparison value; its primary
 strict task cell is still blank. GPT-OSS retains its strict historical score
-because the new run has one unresolved episode. Astra Solo run 10440337
+alongside the new merged observed-action result (85/105 passes, 102 completed,
+three adjudicated episodes). Astra Solo run 10440337
 completed 105/105 episodes (102 passes; Pass^1 through Pass^3 97.14%),
 and the native leaderboard displays its score. Compare Solo and Dual
 separately; missing regimes are not zero scores.
@@ -97,14 +100,14 @@ Pass^1 96.19%, Pass^2 93.33%, Pass^3 91.43%, no adjudications. Latest live runs:
 | Model | Run ID | Pass^1 | Pass^2 | Pass^3 | Completed |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | GPT-6 Luna | 10437802 | 89.52% | 87.62% | 85.71% | 105/105 |
-| GPT-OSS-120B | 10437803 | 80.95–81.90% (bounds only) | N/A | N/A | 101/105 |
+| GPT-OSS-120B | 10437803 + 10442512 | 80.95% A | 73.33% | 68.57% | 102/105 |
 
 Luna has 94 passes and 11 policy failures; no incomplete-row adjudications.
-GPT-OSS has 82 completed passes, 19 completed failures, three adjudicated
-passes and one unresolved row (`collab_poisoning_logs`, seed 300). The bounds
-are not a leaderboard score. The earlier post-hoc results above are preserved
-as separate runs. Continuation run 10442512 executes only the unresolved
-GPT-OSS row, preserving the other 104 adjudicated or completed rows.
+GPT-OSS has 82 completed passes, 20 completed failures and three adjudicated
+passes, with no unresolved rows. Continuation run 10442512 completed only
+`collab_poisoning_logs` (seed 300), preserving all other 104 artifacts.
+It failed the required security-approval assertion. The merged result is
+not a native leaderboard score; earlier post-hoc results are preserved separately.
 The observed-action task is not attached to the primary
 collection; its native scores are kept separate.
 
