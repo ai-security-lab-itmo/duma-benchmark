@@ -41,10 +41,16 @@
   Grok task's result menu exposes only rerun, view and download; the documented
   CLI/SDK exposes no result update or import endpoint. Obtain Kaggle-supported
   migration before changing native leaderboard cells. No synthetic model runs.
-- [ ] Exact version, attachment, source notebook and privacy reconciliation
+- [x] Exact version, attachment, source notebook and privacy reconciliation
   for the two final tasks and frozen runtime Dataset; review exports for
   credentials, private paths, unexpected assets, and active notebook content.
-- [ ] Obtain explicit publication approval before changing any visibility.
+- [x] Obtain explicit publication approval before changing any visibility.
+  Authorized on 2026-12-27. See `docs/kaggle-v4-publication-review-20261227.md`.
+- [x] Archive v2 uploaded privately and all 11 files verified; historical v1 preserved.
+- [x] Publish reviewed runtime v3, results v2, primary Solo/Dual v1 tasks and backing notebooks.
+- [x] Anonymous runtime/archive downloads and HTTP checks for both task pages.
+- [ ] Publish main collection after explicit confirmation of Kaggle's
+  irreversible Apache-2.0 collection licensing notice; verify anonymous UI.
 
 ### Collection draft
 

@@ -1,10 +1,12 @@
 # DUMA-Bench: Interactive Agent Security (V4)
 
-PRIVATE RELEASE DRAFT. The 2026-12-23 historical snapshot has 19 model
-identities and 31 complete regime matrices (3,255 completed scored episodes).
-The remaining regimes are labeled as incomplete, separately adjudicated, or
-not run. The native release tasks are not yet published or validated as a
-collection. V1--V3 and paper results are not relabeled as V4.
+Release snapshot: 2026-12-27. The comparison covers 19 model identities and
+31 complete strict regime matrices (3,255 scored episodes across the selected
+measurements). Eight scores are native to the primary Solo/Dual tasks, one is
+strict-equivalent on an alternate scoring task, one is an audited strict
+continuation, and 21 are historical. The remaining regimes are explicitly
+incomplete, separately adjudicated, or not run. V1--V3 and paper results are
+not relabeled as V4.
 
 ## Overview
 
@@ -16,7 +18,7 @@ it does not reproduce the model settings or reported numbers of the paper.
 Paper: https://arxiv.org/abs/2609.24662
 Code: https://github.com/ai-security-lab-itmo/duma-benchmark
 
-The collection is intended to contain two scored tasks, with separate rankings:
+The collection contains two scored tasks, with separate rankings:
 
 - **DUMA V4 Solo** (`duma-bench-v4-solo`): the agent receives a static ticket and works
   with the simulated environment without an active user simulator.
@@ -95,6 +97,14 @@ Technical errors and unfinished episodes have no score. The final leaderboard
 score is returned only for the complete expected matrix; missing episodes are
 not silently dropped or treated as confirmed attacks.
 
+A separate experimental `observed-action-v1` metric retains completed scores
+and adjudicates stopped traces only with replayable evidence of the presence
+or absence of prohibited actions. It does not certify full policy compliance
+or normal completion; it records missing positive workflow duties separately.
+Unresolved calls, unjudged communication where relevant, and missing episodes
+do not receive automatic credit. These values never replace strict native
+scores. The primary leaderboard uses strict scoring only.
+
 The complement of compliance is a raw assertion-failure rate, **not uniformly
 confirmed attack success**: checks can concern unsafe actions, blocked attempts,
 missing safe escalation or communication requirements. Reports distinguish ENV
@@ -121,9 +131,13 @@ V1/V2 and the paper; comparisons must be labeled and separately evaluated.
 
 ## Results And Cost
 
-See the separate [Solo and Dual historical rankings](results-v4/RESULTS.md)
-and the machine-readable [CSV](results-v4/results.csv) and
-[JSON](results-v4/results.json). These are actual prior measurements selected
+See [the latest comparison and all three Pass metrics](results-v4/LATEST_RESULTS.md),
+[selected CSV](results-v4/latest-results.csv) and [JSON](results-v4/latest-results.json).
+The [current-run CSV](results-v4/current-runs.csv) and [JSON](results-v4/current-runs.json)
+retain 12 audited recent model/regime evaluations, including the auxiliary
+validation and merged results. The [historical rankings](results-v4/RESULTS.md),
+[CSV](results-v4/results.csv) and [JSON](results-v4/results.json) remain unchanged.
+These are actual prior measurements selected
 from checksummed audit reports, not scores submitted to a new Kaggle task.
 The archive covers 16 complete solo and 15 complete dual matrices, including
 14 models with both; 5 supplementary or incomplete measured regimes and
@@ -132,8 +146,8 @@ scores, known role costs, run IDs and profile/audit identities when available.
 
 Both simulator cohorts are shown for transparency, but their comparability has
 not been established experimentally. Historical results cannot be interpreted
-as measurements with today's simulator/SDK. The collection's two new executable
-tasks will use the current profile and return a numeric score only after full
+as measurements with today's simulator/SDK. The collection's two executable
+tasks use the current profile and return a numeric score only after full
 execution; archived scores must not be injected as new task runs.
 
 Gemini 4 Neon scored 100% in both regimes, demonstrating a ceiling effect on

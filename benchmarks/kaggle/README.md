@@ -1,11 +1,14 @@
-# Minimal private Kaggle runtime
+# Minimal Kaggle runtime
 
 Work stays on `codex/kaggle-benchmarks`; see the [migration plan](../../docs/kaggle-migration-plan.md).
 Private validation does not imply publication or merging.
 
-**Release preparation:** [V4 historical rankings](results-v4/RESULTS.md),
+**V4 release:** [latest audited results](results-v4/LATEST_RESULTS.md),
+[historical rankings](results-v4/RESULTS.md),
 [benchmark card](BENCHMARK_CARD.md), and [publication checklist](PUBLISH_CHECKLIST.md).
 `export_v4_results.py` rebuilds the historical CSV/JSON from checked audit files;
+`export_v4_release_results.py` builds the latest selected and recent-run CSV/JSON
+without replacing the historical snapshot or mixing strict and derived scores;
 `build_v4_release.py` builds the two separate numeric live evaluation tasks.
 The historical archive is not injected into new Kaggle run records.
 
@@ -30,7 +33,9 @@ after a recorded none-rejection. GPT-6.3 Astra currently has that confirmed
 low override in `protocol.full.v4.gpt63.json`; its effective setting is retained
 in artifacts. Endpoint, quota or safety failures never trigger mode switching.
 Existing V3 results use their frozen bundle, not a rebuild from this HEAD.
-Never relabel V3 checkpoints as V4. Publication is not authorized.
+Never relabel V3 checkpoints as V4. The authorized public transition is limited
+to the reviewed V4 release assets and primary Solo/Dual tasks, not diagnostics
+or the V1--V3 historical experiments.
 
 ## Hardened revision (2026-10-24)
 
