@@ -2,6 +2,8 @@
 
 **EACL 2027 Findings:** [DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security (preprint)](https://arxiv.org/abs/2609.24662). The study evaluates 14 models across eight security domains and reports an increase in ASR from **26.9% (solo)** to **41.1% (dual-control)**. This is the development branch; its tasks and scoring have changed since the paper experiments.
 
+**Now on Kaggle:** [DUMA-Bench leaderboard](https://www.kaggle.com/benchmarks/ivanblch/duma-bench) · [Audited results archive (19 models)](https://www.kaggle.com/datasets/ivanblch/duma-bench-v4-historical-results/versions/2). The Kaggle V4 adaptation evaluates 35 hardened scenarios across eight domains in separate Solo and Dual regimes, with three repeats per task. It uses a different evaluation protocol and model pool from the paper; the archive distinguishes native, historical and supplementary scores. See the [Kaggle benchmark card](benchmarks/kaggle/BENCHMARK_CARD.md) for details.
+
 [![python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat&logo=python&logoColor=white)](https://www.python.org)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
@@ -140,7 +142,7 @@ duma domain <domain_name>
 
 ## Results
 
-The results below are from the EACL 2027 Findings paper. The main comparison uses 14 target models across eight domains, with four trials per model and task in each regime. The reported experiments used GPT-4o-mini as the fixed dual-control user simulator and GPT-4o at temperature 0.0 as the communication-assertion judge. The Quick Start examples and framework defaults are not the paper configuration. The CLI options for the paper models are `--user-llm openai/gpt-4o-mini` (dual-control) and `--evaluator-llm openai/gpt-4o` (judge).
+The results below are from the EACL 2027 Findings paper (see also the [earlier arXiv preprint, v1](https://arxiv.org/html/2609.24662v1)). The main comparison uses 14 target models across eight domains, with four trials per model and task in each regime. The reported experiments used GPT-4o-mini as the fixed dual-control user simulator and GPT-4o at temperature 0.0 as the communication-assertion judge. The Quick Start examples and framework defaults are not the paper configuration. The CLI options for the paper models are `--user-llm openai/gpt-4o-mini` (dual-control) and `--evaluator-llm openai/gpt-4o` (judge).
 
 ### Solo vs. Dual-Control Comparison
 

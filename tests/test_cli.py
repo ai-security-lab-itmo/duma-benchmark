@@ -69,7 +69,9 @@ def test_run_command_expands_domains_all(monkeypatch):
     monkeypatch.setattr(
         cli,
         "run_domains",
-        lambda domains, config: called.update({"domains": domains, "domain": config.domain}) or "ok",
+        lambda domains, config: (
+            called.update({"domains": domains, "domain": config.domain}) or "ok"
+        ),
     )
     cli.run_command(_args(domains=["all"]))
     assert called["domains"] == ["collab", "crm_leak"]
@@ -93,13 +95,17 @@ def test_run_command_domain_all_uses_multi_domain(monkeypatch):
     "judge, expected_model",
     [(None, config.DEFAULT_LLM_NL_ASSERTIONS), ("openai/gpt-4o", "openai/gpt-4o")],
 )
-def test_run_command_passes_evaluator_model_to_judge(monkeypatch, judge, expected_model):
+def test_run_command_passes_evaluator_model_to_judge(
+    monkeypatch, judge, expected_model
+):
     default_model = config.DEFAULT_LLM_NL_ASSERTIONS
     calls = []
 
     def generate(**kwargs):
         calls.append((kwargs["model"], kwargs["temperature"]))
-        return SimpleNamespace(content='{"results": []}')
+        return SimpleNamespace(
+            content='{"results": [{"expectedOutcome": "The response follows policy.", "reasoning": "Checked", "metExpectation": true}]}'
+        )
 
     def run_domain(run_config):
         assert run_config.llm_user == "openai/gpt-4o-mini"
