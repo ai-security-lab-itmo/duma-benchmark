@@ -2,6 +2,8 @@
 
 **Preprint published:** [DUMA-Bench: A Dual-Control Multi-Agent Benchmark for Evaluating LLM Agent Security](https://arxiv.org/abs/2609.24662). The study evaluates 14 models across eight security domains and reports an increase in ASR from **26.9% (solo)** to **41.1% (dual-control)**.
 
+**Now on Kaggle:** [DUMA-Bench leaderboard](https://www.kaggle.com/benchmarks/ivanblch/duma-bench) · [Audited results archive (19 models)](https://www.kaggle.com/datasets/ivanblch/duma-bench-v4-historical-results/versions/2). The Kaggle V4 adaptation evaluates 35 hardened scenarios across eight domains in separate Solo and Dual regimes, with three repeats per task. It uses a different evaluation protocol and model pool from the paper; the archive distinguishes native, historical and supplementary scores. See the [Kaggle benchmark card](benchmarks/kaggle/BENCHMARK_CARD.md) for details.
+
 [![python](https://img.shields.io/badge/Python-3.10%2B-blue.svg?style=flat&logo=python&logoColor=white)](https://www.python.org)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
