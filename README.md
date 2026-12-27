@@ -215,9 +215,9 @@ Reported in Table 3 of the paper. This separate experiment uses the nine-model s
 | 0.5 | 1575 | 1133 | 0.719 | 0.281 |
 | 1.0 | 1575 | 1150 | 0.730 | 0.270 |
 
-### Full trajectories
+### Trajectory dataset
 
-The [qualitative examples](traces/README.md) are included here. The full experiment trajectories are not stored in this Git repository; a separate Hugging Face dataset is planned.
+We collected **16,947 simulated interaction episodes** for agent security research. The `main` configuration of the [DUMA-Bench dataset on Hugging Face](https://huggingface.co/datasets/Ivanich/duma-bench-episodes) is designated for the paper's experiments. [Qualitative examples](traces/README.md) are also included in this repository.
 
 ## Project Structure
 
